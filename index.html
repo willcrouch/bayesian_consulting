@@ -29,7 +29,7 @@
     "description": "Bayesian Consulting helps operations and finance teams forecast outcomes, optimize decisions, and turn analysis into action.",
     "image": "https://bayesian.consulting/og-image.png",
     "email": "willcrouch@bayesian.consulting",
-    "founder": { "@type": "Person", "name": "Will Crouch" },
+    "founder": { "@type": "Person", "name": "Will Crouch", "sameAs": "https://www.linkedin.com/in/willcrouchmba/" },
     "address": { "@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "addressCountry": "US" }
   }
   </script>
@@ -56,6 +56,7 @@
       </a>
       <nav class="primary-nav" aria-label="Primary">
         <a href="#services">Services</a>
+        <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -65,6 +66,7 @@
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
       <a href="#services">Services</a>
+      <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -74,6 +76,25 @@
     <section id="top" class="hero">
       <svg class="hex-field" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
       <div class="hero-glow" aria-hidden="true"></div>
+      <!-- Decorative. A prior narrows into a posterior as five data points arrive.
+           The posterior is the prior's own curve, moved and rescaled by the
+           normal-normal update (prior mean 150, sd 50; data sd 40). The steps
+           are the keyframes of hc-update in styles.css. -->
+      <svg class="hero-chart" viewBox="0 0 360 220" aria-hidden="true">
+        <line class="hc-base" x1="0" y1="180" x2="360" y2="180"/>
+        <path class="hc-prior" d="M0,179.4 L6,179.2 L12,178.9 L18,178.5 L24,177.9 L30,177.2 L36,176.3 L42,175.1 L48,173.8 L54,172.1 L60,170.1 L66,167.8 L72,165.2 L78,162.3 L84,159.1 L90,155.7 L96,152.1 L102,148.5 L108,144.9 L114,141.4 L120,138.2 L126,135.4 L132,133.1 L138,131.4 L144,130.4 L150,130.0 L156,130.4 L162,131.4 L168,133.1 L174,135.4 L180,138.2 L186,141.4 L192,144.9 L198,148.5 L204,152.1 L210,155.7 L216,159.1 L222,162.3 L228,165.2 L234,167.8 L240,170.1 L246,172.1 L252,173.8 L258,175.1 L264,176.3 L270,177.2 L276,177.9 L282,178.5 L288,178.9 L294,179.2 L300,179.4"/>
+        <path class="hc-post" d="M0,179.4 L6,179.2 L12,178.9 L18,178.5 L24,177.9 L30,177.2 L36,176.3 L42,175.1 L48,173.8 L54,172.1 L60,170.1 L66,167.8 L72,165.2 L78,162.3 L84,159.1 L90,155.7 L96,152.1 L102,148.5 L108,144.9 L114,141.4 L120,138.2 L126,135.4 L132,133.1 L138,131.4 L144,130.4 L150,130.0 L156,130.4 L162,131.4 L168,133.1 L174,135.4 L180,138.2 L186,141.4 L192,144.9 L198,148.5 L204,152.1 L210,155.7 L216,159.1 L222,162.3 L228,165.2 L234,167.8 L240,170.1 L246,172.1 L252,173.8 L258,175.1 L264,176.3 L270,177.2 L276,177.9 L282,178.5 L288,178.9 L294,179.2 L300,179.4"/>
+        <g class="hc-dots">
+          <circle cx="248" cy="180" r="3.5"/>
+          <circle cx="216" cy="180" r="3.5"/>
+          <circle cx="242" cy="180" r="3.5"/>
+          <circle cx="225" cy="180" r="3.5"/>
+          <circle cx="234" cy="180" r="3.5"/>
+        </g>
+        <text class="hc-label" x="62" y="150" text-anchor="middle">Prior</text>
+        <text class="hc-label" x="233" y="204" text-anchor="middle">Data</text>
+        <text class="hc-label hc-label-post" x="223.6" y="18" text-anchor="middle">Posterior</text>
+      </svg>
       <div class="container hero-inner">
         <p class="eyebrow">Applied mathematics · Operations · Finance</p>
         <h1>Mathematical <em>precision</em><br>for business decisions.</h1>
@@ -177,6 +198,85 @@
       </div>
     </section>
 
+    <section id="work" class="work">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Current work</p>
+          <h2>Know the data <em>before the big purchase.</em></h2>
+          <p class="section-lede">My current engagement is with a private-equity-backed company newly carved out of a larger parent. Before it commits more than $1 million to any new system, we are tracing its data: what each number is, how it is created, and which source is right.</p>
+        </header>
+
+        <!-- Illustration only. The figures are examples, not client data. The
+             caption carries the meaning; the tiles are hidden from screen readers. -->
+        <figure class="settle">
+          <div class="settle-sources" aria-hidden="true">
+            <div class="settle-tile"><span class="settle-label">ERP</span><span class="settle-fig">4.18</span></div>
+            <div class="settle-tile"><span class="settle-label">Warehouse</span><span class="settle-fig">3.92</span></div>
+            <div class="settle-tile"><span class="settle-label">Freight</span><span class="settle-fig">4.31</span></div>
+            <div class="settle-tile"><span class="settle-label">Planning sheet</span><span class="settle-fig">4.05</span></div>
+          </div>
+          <svg class="settle-arrow" viewBox="0 0 40 16" aria-hidden="true">
+            <path d="M1 8 H37 M31 2 L37 8 L31 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="settle-tile settle-one" aria-hidden="true"><span class="settle-label">One source of truth</span><span class="settle-fig">4.07</span></div>
+          <figcaption>Illustration: four systems give four unit costs for the same product, until the number is traced to its source.</figcaption>
+        </figure>
+
+        <div class="cards" role="list">
+          <article class="card" role="listitem">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 64">
+                <polygon points="28,3 51.5,16.5 51.5,43.5 28,57 4.5,43.5 4.5,16.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M17 21 L29 30 M17 30 H29 M17 39 L29 30 M29 30 H40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="17" cy="21" r="1.7" fill="currentColor"/>
+                <circle cx="17" cy="30" r="1.7" fill="currentColor"/>
+                <circle cx="17" cy="39" r="1.7" fill="currentColor"/>
+                <circle cx="40" cy="30" r="2.4" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Data integrity</h3>
+            <p class="card-lede">One source of truth, before anything is built on it.</p>
+            <ul class="card-list">
+              <li>Upgrading the data warehouse across finance, operations, and marketing</li>
+              <li>Reconciling profit to serve by tracing freight and warehouse costing back to its source</li>
+              <li>Finding the source of truth for the bills of materials behind raw-material plans with co-manufacturers</li>
+              <li>Analytics so far: profit to serve, demand forecasting, and price elasticity</li>
+            </ul>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 64">
+                <polygon points="28,3 51.5,16.5 51.5,43.5 28,57 4.5,43.5 4.5,16.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="15" y1="41" x2="41" y2="41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <rect x="17" y="34" width="5" height="7" fill="currentColor"/>
+                <rect x="25.5" y="28" width="5" height="13" fill="currentColor"/>
+                <rect x="34" y="20" width="5" height="21" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Technology spend</h3>
+            <p class="card-lede">Build small on what you own, then decide what to buy.</p>
+            <ul class="card-list">
+              <li>Demand planning built with AI on the company's own data warehouse and reporting suite, as the first step</li>
+              <li>No investment over $1 million until the data behind it is understood</li>
+              <li>Forecast error, measured in pounds of product, is down about 5% so far: roughly $100k of product a week</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="talks">
+          <div class="talks-intro">
+            <p class="eyebrow">Speaking</p>
+            <p>Two talks, both drawn from this work.</p>
+          </div>
+          <ul class="talk-list">
+            <li><strong>One number, many systems.</strong> Finding the source of truth in a newly carved-out company.</li>
+            <li><strong>Build before you buy.</strong> What AI on your own data shows you before a $1 million system.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="about" class="about">
       <div class="container about-grid">
         <div class="about-text">
@@ -184,6 +284,7 @@
           <h2>Hi — I'm <em>Will Crouch.</em></h2>
           <p>I founded Bayesian Consulting to help operations and finance teams turn data into better decisions. With an MBA and a Master's in Applied Mathematics, my work spans machine learning, statistical analysis, time series forecasting, model review, and optimization through linear and quadratic programming.</p>
           <p>Once an approach is validated in research, I partner with engineering and operations teams to translate models into the systems that actually need them — ERPs, dashboards, planning tools, and production pipelines — so the analysis doesn't end at a slide deck.</p>
+          <p>The work starts with the data: what each number means, how it is created, and which system is right. Models and purchases come after that.</p>
           <p>Based in Miami, FL. Available for project-based and fractional engagements.</p>
         </div>
         <aside class="about-facts" aria-label="Quick facts">
@@ -204,6 +305,10 @@
               <dt>Location</dt>
               <dd>Miami, FL</dd>
             </div>
+            <div class="fact">
+              <dt>Connect</dt>
+              <dd><a href="https://www.linkedin.com/in/willcrouchmba/" rel="me noopener">LinkedIn</a></dd>
+            </div>
           </dl>
         </aside>
       </div>
@@ -220,6 +325,7 @@
           </svg>
           willcrouch@bayesian.consulting
         </a>
+        <p class="contact-alt">Or connect on <a href="https://www.linkedin.com/in/willcrouchmba/" rel="me noopener">LinkedIn</a>.</p>
       </div>
     </section>
   </main>

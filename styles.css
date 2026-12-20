@@ -190,6 +190,10 @@ h3 {
 }
 .primary-nav a:hover { color: var(--text); }
 .primary-nav a:hover::after { transform: scaleX(1); }
+/* script.js sets aria-current on the link for the section being read. */
+.primary-nav a[aria-current] { color: var(--text); }
+.primary-nav a[aria-current]::after { transform: scaleX(1); }
+.mobile-nav a[aria-current] { color: var(--accent-deep); }
 
 .nav-toggle { display: none; padding: 8px; }
 .nav-toggle span {
@@ -257,6 +261,78 @@ h3 {
   pointer-events: none;
   filter: blur(20px);
 }
+
+/* Hero chart: decorative, and shown only where the hero has room to its right
+   (see the 1280px rule at the end of this file). A prior narrows into a
+   posterior as five data points arrive. The posterior is the prior's own
+   curve under a transform, so only transform and opacity animate. The
+   styles here are the finished picture; the animation plays up to it once. */
+.hero-chart {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: clamp(24px, 6vw, 96px);
+  width: clamp(300px, 26vw, 400px);
+  transform: translateY(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.hc-base { stroke: var(--border-strong); stroke-width: 1; }
+.hc-prior {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.hc-post {
+  fill: rgba(184, 208, 226, 0.35);
+  stroke: var(--accent-deep);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transform-origin: 150px 180px;
+  transform: translate(73.58px, 0) scale(0.3369, 2.9686);
+  animation: hc-update 3.4s var(--ease) .4s backwards;
+}
+.hc-dots circle {
+  fill: var(--accent-deep);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  animation: hc-dot .4s var(--ease) backwards;
+}
+.hc-dots circle:nth-child(1) { animation-delay: .5s; }
+.hc-dots circle:nth-child(2) { animation-delay: 1.1s; }
+.hc-dots circle:nth-child(3) { animation-delay: 1.7s; }
+.hc-dots circle:nth-child(4) { animation-delay: 2.3s; }
+.hc-dots circle:nth-child(5) { animation-delay: 2.9s; }
+.hc-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--text-3);
+}
+.hc-label-post {
+  fill: var(--accent-deep);
+  animation: hc-fade .5s var(--ease) 3.7s backwards;
+}
+/* One step for each data point: mean and spread after 1, 2, 3, 4 and 5 points. */
+@keyframes hc-update {
+  0%, 9%    { transform: translate(0, 0) scale(1, 1); }
+  18%, 27%  { transform: translate(59.76px, 0) scale(0.6247, 1.6008); }
+  36%, 45%  { transform: translate(62.12px, 0) scale(0.4924, 2.031); }
+  54%, 63%  { transform: translate(70.33px, 0) scale(0.4193, 2.3848); }
+  72%, 81%  { transform: translate(71.34px, 0) scale(0.3714, 2.6926); }
+  90%, 100% { transform: translate(73.58px, 0) scale(0.3369, 2.9686); }
+}
+@keyframes hc-dot {
+  from { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes hc-fade {
+  from { opacity: 0; }
+}
+
 .hero-inner {
   position: relative;
   max-width: 880px;
@@ -404,6 +480,120 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
 
+/* ===== Work ===== */
+.work { border-bottom: 1px solid var(--border); }
+.work .card { background: var(--surface); }
+
+/* Four figures, one answer. An illustration: every tile shows without the
+   script, the four struck through and the one in the accent colour. script.js
+   only adds the entrance, with the same .reveal and .in-view classes as the cards. */
+.settle {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(180px, 230px);
+  align-items: center;
+  gap: 20px 24px;
+  margin: 0 0 48px;
+}
+.settle-sources {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.settle-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px 12px;
+}
+.settle-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.settle-fig {
+  position: relative;
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--text-3);
+}
+.settle-sources .settle-fig::after {
+  content: "";
+  position: absolute;
+  left: -4px; right: -4px;
+  top: 54%;
+  height: 1.5px;
+  background: var(--text-3);
+  transform-origin: left;
+}
+.settle-arrow {
+  width: 40px; height: 16px;
+  color: var(--accent);
+}
+.settle-one {
+  background: var(--accent-wash);
+  border-color: var(--accent-soft);
+}
+.settle-one .settle-label { color: var(--accent-deep); }
+.settle-one .settle-fig { font-size: 2.2rem; color: var(--accent-deep); }
+.settle figcaption {
+  grid-column: 1 / -1;
+  font-size: 0.88rem;
+  color: var(--text-3);
+}
+
+.settle.reveal:not(.in-view) .settle-tile,
+.settle.reveal:not(.in-view) .settle-arrow { opacity: 0; transform: translateY(18px); }
+.settle.reveal.in-view .settle-tile,
+.settle.reveal.in-view .settle-arrow { animation: card-in .5s var(--ease) backwards; }
+.settle.reveal.in-view .settle-tile:nth-child(2) { animation-delay: .12s; }
+.settle.reveal.in-view .settle-tile:nth-child(3) { animation-delay: .24s; }
+.settle.reveal.in-view .settle-tile:nth-child(4) { animation-delay: .36s; }
+.settle.reveal.in-view .settle-arrow { animation-delay: .6s; }
+.settle.reveal.in-view .settle-tile.settle-one { animation-delay: .8s; }
+.settle.reveal.in-view .settle-sources .settle-fig::after { animation: settle-strike .35s var(--ease) 1.3s backwards; }
+@keyframes settle-strike {
+  from { transform: scaleX(0); }
+}
+
+.talks {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px 64px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.talks-intro p:last-child {
+  color: var(--text-2);
+  margin: 0;
+}
+.talk-list li {
+  color: var(--text-2);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.talk-list li:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.talk-list strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
 /* ===== About ===== */
 .about-grid {
   display: grid;
@@ -456,6 +646,14 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   font-weight: 500;
   line-height: 1.4;
 }
+
+/* Links inside text. Navigation, buttons and the email pill have their own styles. */
+.about-facts a, .contact-alt a {
+  color: var(--accent-deep);
+  border-bottom: 1px solid var(--accent-soft);
+  transition: border-color .2s var(--ease);
+}
+.about-facts a:hover, .contact-alt a:hover { border-bottom-color: var(--accent-deep); }
 
 /* ===== Contact ===== */
 .contact {
@@ -515,6 +713,11 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   color: var(--accent);
   flex: none;
 }
+.contact-alt {
+  margin: 1.6rem 0 0;
+  color: var(--text-2);
+  font-size: 0.98rem;
+}
 
 /* ===== Footer ===== */
 .site-footer {
@@ -562,10 +765,22 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .nav-toggle { display: inline-block; }
   .mobile-nav.open { display: flex; }
   .cards { grid-template-columns: 1fr; }
+  .talks { grid-template-columns: 1fr; }
+  .settle { grid-template-columns: 1fr; justify-items: center; }
+  .settle-sources { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  /* The arrow points down. The path turns, not the svg, so the entrance still works. */
+  .settle-arrow { overflow: visible; margin: 12px 0; }
+  .settle-arrow path { transform: rotate(90deg); transform-origin: 20px 8px; }
+  .settle-one { width: 100%; }
+  .settle figcaption { justify-self: start; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-facts { position: static; }
   .hero { padding-top: 60px; padding-bottom: 80px; }
   .footer-inner { justify-content: flex-start; }
+}
+
+@media (min-width: 1280px) {
+  .hero-chart { display: block; }
 }
 
 @media (max-width: 520px) {
@@ -585,9 +800,18 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
      cover a reader who switches it on while the page is open. */
   .card.reveal:not(.in-view) { opacity: 1; transform: none; }
   .card.reveal.in-view { animation: none; }
+  .settle.reveal:not(.in-view) .settle-tile,
+  .settle.reveal:not(.in-view) .settle-arrow { opacity: 1; transform: none; }
+  .settle.reveal.in-view .settle-tile,
+  .settle.reveal.in-view .settle-arrow,
+  .settle.reveal.in-view .settle-sources .settle-fig::after { animation: none; }
+  /* The hero chart shows its finished picture at once. */
+  .hero-chart * { animation: none; }
 }
 
 /* A printed page, or one saved as a PDF, shows every card, scrolled to or not. */
 @media print {
   .card.reveal:not(.in-view) { opacity: 1; transform: none; }
+  .settle.reveal:not(.in-view) .settle-tile,
+  .settle.reveal:not(.in-view) .settle-arrow { opacity: 1; transform: none; }
 }

@@ -102,9 +102,9 @@
     });
   }
 
-  // ---------- Reveal-on-scroll for the service cards ----------
-  // A card is hidden only here, and only if it starts below the screen, so the
-  // cards stay visible when this script does not run.
+  // ---------- Reveal-on-scroll for the cards and the figures illustration ----------
+  // A block is hidden only here, and only if it starts below the screen, so
+  // everything stays visible when this script does not run.
   function setupReveal() {
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -118,11 +118,34 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.card').forEach(card => {
-      if (card.getBoundingClientRect().top < window.innerHeight) return;
-      card.classList.add('reveal');
-      io.observe(card);
+    document.querySelectorAll('.card, .settle').forEach(block => {
+      if (block.getBoundingClientRect().top < window.innerHeight) return;
+      block.classList.add('reveal');
+      io.observe(block);
     });
+  }
+
+  // ---------- Mark the section being read in the header nav ----------
+  // The current section is the one that crosses a line 40% of the way down
+  // the screen. In the hero no link is marked.
+  function watchSections() {
+    if (!('IntersectionObserver' in window)) return;
+    const links = Array.from(document.querySelectorAll('.primary-nav a[href^="#"], .mobile-nav a[href^="#"]'));
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
+    if (!links.length || !sections.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const here = '#' + entry.target.id;
+        links.forEach(a => {
+          if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-40% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(s => io.observe(s));
   }
 
   // ---------- Footer year ----------
@@ -146,6 +169,7 @@
     watchHeader();
     setupMobileNav();
     setupReveal();
+    watchSections();
     setYear();
     watchResize();
   }
