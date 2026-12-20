@@ -10,7 +10,7 @@ Prospective clients judge the firm by this page, so the standard is a small site
 |---|---|
 | `index.html` | All content and structure |
 | `styles.css` | All styles and the font declarations. Colours, fonts, radius, shadow and easing are variables under `:root` |
-| `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards and of the figures in the Work section, footer year |
+| `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards, of the figures in the Work section and of the About chart, footer year |
 | `404.html` | The page shown for an address that does not exist. Its paths start with `/` because it is served at any depth |
 | `fonts/` | The two fonts (three files) and their licence texts |
 | `og-image.png`, `apple-touch-icon.png` | The link-preview picture and the phone home-screen icon |

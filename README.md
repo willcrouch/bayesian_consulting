@@ -64,6 +64,7 @@ Almost everything you'll want to change is in `index.html`:
 - **Figures above the Work cards**: the `<figure class="settle">` block. The five numbers are examples for the picture, not client data; the caption says so.
 - **Hero chart**: the `<svg class="hero-chart">` block near the top. It is a drawing with no text to edit, and it shows only on screens 1280px wide and up.
 - **About blurb**: the `<section id="about">` block.
+- **About chart**: the `<svg class="fit-chart">` block above the facts box. Its twelve points are examples from a random generator, not client data. The line and the band are computed from those points, so they cannot be edited by hand: changing a point means recomputing both.
 - **LinkedIn address** appears in three places: the About facts box, the line under the contact email, and the business-facts block in the `<head>`.
 - **Contact email** appears in three places: the contact link, the footer link, and the business-facts block in the `<head>`. Each link carries it twice, as the text shown and as the `mailto:` target. Find/replace if it ever changes.
 - **Page title and description** appear twice in the `<head>`: once for search engines (`<title>`, `description`) and once for link previews (`og:title`, `og:description`). Change both together.

@@ -277,7 +277,7 @@ h3 {
   overflow: visible;
   pointer-events: none;
 }
-.hc-base { stroke: var(--border-strong); stroke-width: 1; }
+.hc-base, .fc-base { stroke: var(--border-strong); stroke-width: 1; }
 .hc-prior {
   fill: none;
   stroke: var(--accent);
@@ -305,7 +305,7 @@ h3 {
 .hc-dots circle:nth-child(3) { animation-delay: 1.7s; }
 .hc-dots circle:nth-child(4) { animation-delay: 2.3s; }
 .hc-dots circle:nth-child(5) { animation-delay: 2.9s; }
-.hc-label {
+.hc-label, .fc-label {
   font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
@@ -595,12 +595,16 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 }
 
 /* ===== About ===== */
+/* Two columns: the text on the left, the chart above the facts box on the right. */
 .about-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
-  gap: 80px;
+  gap: 28px 80px;
   align-items: start;
 }
+.about-text { grid-column: 1; grid-row: 1 / span 2; }
+.fit-chart { grid-column: 2; grid-row: 1; }
+.about-facts { grid-column: 2; grid-row: 2; }
 .about-text h2 { margin-bottom: 1.5rem; }
 .about-text p {
   color: var(--text-2);
@@ -654,6 +658,55 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   transition: border-color .2s var(--ease);
 }
 .about-facts a:hover, .contact-alt a:hover { border-bottom-color: var(--accent-deep); }
+
+/* About chart: a line fitted to data and carried forward. Decoration. The
+   styles here are the finished picture, so it shows without the script.
+   script.js adds the entrance with the same .reveal and .in-view classes as
+   the cards: the points land, the line draws through them, then the forecast
+   and its interval run out to the right. Only transform and opacity animate.
+   The two origins are the left ends of the two lines in index.html. */
+.fit-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.fc-now { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.fc-band { fill: var(--accent-mist); }
+.fc-line {
+  stroke: var(--accent-deep);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.fc-fit { transform-origin: 10px 169.5px; }
+.fc-fore { stroke-dasharray: 6 5; transform-origin: 228.5px 105.5px; }
+.fc-band-fore { transform-origin: 228.5px 0; }
+.fc-dots circle { fill: var(--accent-deep); stroke: var(--bg); stroke-width: 1.5; }
+.fc-label-band { fill: var(--accent-deep); }
+
+.fit-chart.reveal:not(.in-view) .fc-plot { opacity: 0; }
+.fit-chart.reveal.in-view .fc-dots circle { animation: fc-dot .3s var(--ease) backwards; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(2) { animation-delay: .035s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(3) { animation-delay: .07s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(4) { animation-delay: .105s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(5) { animation-delay: .14s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(6) { animation-delay: .175s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(7) { animation-delay: .21s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(8) { animation-delay: .245s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(9) { animation-delay: .28s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(10) { animation-delay: .315s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(11) { animation-delay: .35s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(12) { animation-delay: .385s; }
+.fit-chart.reveal.in-view .fc-fit { animation: fc-grow .5s var(--ease) .4s backwards; }
+.fit-chart.reveal.in-view .fc-band-data { animation: hc-fade .5s var(--ease) .4s backwards; }
+.fit-chart.reveal.in-view .fc-fore { animation: fc-grow .6s var(--ease) .9s backwards; }
+.fit-chart.reveal.in-view .fc-band-fore { animation: fc-sweep .6s var(--ease) .9s backwards; }
+.fit-chart.reveal.in-view .fc-label-band { animation: hc-fade .4s var(--ease) 1.3s backwards; }
+@keyframes fc-dot {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes fc-grow {
+  from { opacity: 0; transform: scale(0); }
+  15% { opacity: 1; }
+}
+@keyframes fc-sweep {
+  from { transform: scaleX(0); }
+}
 
 /* ===== Contact ===== */
 .contact {
@@ -774,6 +827,8 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .settle-one { width: 100%; }
   .settle figcaption { justify-self: start; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-text, .fit-chart, .about-facts { grid-column: auto; grid-row: auto; }
+  .fit-chart { max-width: 420px; }
   .about-facts { position: static; }
   .hero { padding-top: 60px; padding-bottom: 80px; }
   .footer-inner { justify-content: flex-start; }
@@ -805,8 +860,13 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .settle.reveal.in-view .settle-tile,
   .settle.reveal.in-view .settle-arrow,
   .settle.reveal.in-view .settle-sources .settle-fig::after { animation: none; }
-  /* The hero chart shows its finished picture at once. */
+  /* The hero chart shows its finished picture at once. So does the About chart. */
   .hero-chart * { animation: none; }
+  .fit-chart.reveal:not(.in-view) .fc-plot { opacity: 1; }
+  .fit-chart.reveal.in-view .fc-dots circle,
+  .fit-chart.reveal.in-view .fc-line,
+  .fit-chart.reveal.in-view .fc-band,
+  .fit-chart.reveal.in-view .fc-label-band { animation: none; }
 }
 
 /* A printed page, or one saved as a PDF, shows every card, scrolled to or not. */
@@ -814,4 +874,5 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .card.reveal:not(.in-view) { opacity: 1; transform: none; }
   .settle.reveal:not(.in-view) .settle-tile,
   .settle.reveal:not(.in-view) .settle-arrow { opacity: 1; transform: none; }
+  .fit-chart.reveal:not(.in-view) .fc-plot { opacity: 1; }
 }
