@@ -9,15 +9,20 @@ Prospective clients judge the firm by this page, so the standard is a small site
 | File | What it holds |
 |---|---|
 | `index.html` | All content and structure |
-| `styles.css` | All styles. Colours, fonts, radius, shadow and easing are variables under `:root` |
-| `script.js` | All behaviour: hero hex grid, mobile menu, scroll reveal, footer year |
+| `styles.css` | All styles and the font declarations. Colours, fonts, radius, shadow and easing are variables under `:root` |
+| `script.js` | All behaviour: hero hex grid, mobile menu, entrance of the service cards, footer year |
+| `404.html` | The page shown for an address that does not exist. Its paths start with `/` because it is served at any depth |
+| `fonts/` | The two fonts (three files) and their licence texts |
+| `og-image.png`, `apple-touch-icon.png` | The link-preview picture and the phone home-screen icon |
+| `robots.txt`, `sitemap.xml` | For search engines. A new page gets an entry in `sitemap.xml` |
 | `CNAME` | The custom domain. Do not edit or delete it |
+| `_config.yml` | Keeps `CLAUDE.md` and `README.md` off the published site |
 | `README.md` | Where each piece of content lives, and how the hosting was set up |
 
 ## How it publishes
 
 - GitHub Pages serves the `main` branch, root folder. A push to `main` is a release: the live site changes about a minute later. There is no staging copy.
-- The repo is public. Treat every file in it, this one included, as readable by anyone: no credentials, client names or private notes.
+- The repo is public. Treat every file in it, this one included, as readable by anyone: no credentials, client names or private notes. `_config.yml` keeps this file and `README.md` off the website, but both stay readable on GitHub.
 
 ## The path for every change
 
@@ -42,7 +47,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 - Semantic elements (`header`, `nav`, `main`, `section`, `footer`), one `h1`, heading levels in order.
 - Links are `<a>` and actions are `<button>`. Only those take keyboard focus.
 - Images carry `alt`, `width` and `height`. Decorative SVG carries `aria-hidden="true"`.
-- When content changes, keep `<title>` and the meta description true to the page.
+- When content changes, keep `<title>` and the meta description true to the page, along with the link-preview tags and the JSON-LD block that repeat them.
 
 ### CSS
 
@@ -54,11 +59,11 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 
 - The page must be complete with JavaScript off. Scripts add polish; they never deliver content.
 - New behaviour is a small named function called from `init()` in `script.js`. It returns quietly when its element is missing.
-- No inline scripts and no inline event handlers in the HTML.
+- No inline scripts and no inline event handlers in the HTML. The JSON-LD block in the `<head>` is data, not code, and is the one exception.
 
 ### Weight
 
-- The page loads three files of its own plus Google Fonts. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
+- The page loads six files, all its own: the HTML, the stylesheet, the script and three fonts. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
 - SVG for marks and icons. WebP or AVIF for photos, sized to the largest width they are shown at, with `loading="lazy"` below the first screen.
 
 ## Adding flair
@@ -66,13 +71,13 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 Will wants more motion and interactivity on the site, a little at a time. The aim is a page that feels considered, not busy: a visitor should notice the quality, not the effects.
 
 - One effect per branch. Before building it, tell Will what it does, where it sits, and what it adds (lines of code, anything loaded).
-- Enhancement only. The page reads completely with JavaScript off and with motion off. A start state that hides or moves content goes under a class that JavaScript sets (for example `.js` on `<html>`), so a script that fails to load leaves everything visible.
+- Enhancement only. The page reads completely with JavaScript off and with motion off. A start state that hides or moves content goes under a class that JavaScript sets (the service cards do this with `.reveal`), so a script that fails to load leaves everything visible.
 - CSS first. Use JavaScript only where CSS cannot do the job, and write it by hand. No animation libraries.
 - Animate `transform` and `opacity` only. They do not trigger layout, so they stay smooth on phones. Nothing shifts the layout after the page has loaded.
 - Use `var(--ease)`. Interface feedback (hover, focus, menu) runs 150 to 400 ms. Entrances run up to 800 ms and play once.
 - Every effect has a `prefers-reduced-motion` fallback, in the block at the end of `styles.css`.
 - No sound, no autoplaying video, no scroll hijacking, no cursor replacement, and nothing that loops forever in the reader's line of sight.
-- Nothing from a third party without Will's yes: no analytics, trackers, embeds, CDN scripts or extra fonts. Each one costs privacy, speed and reliability. Google Fonts is the only outside request today.
+- Nothing from a third party without Will's yes: no analytics, trackers, embeds, CDN scripts or extra fonts. Each one costs privacy, speed and reliability. The page makes no outside request today.
 - If an effect does not clearly improve the page in the preview, remove it. Do not tune it.
 
 ## Before asking to merge
@@ -84,15 +89,8 @@ Check these in the local preview. When asking, say what changed, what was checke
 3. JavaScript off: all content is readable.
 4. Reduced motion on: nothing animates and nothing stays hidden.
 5. Browser console: no errors or warnings.
-6. Every link, anchor and `mailto:` works.
+6. Every link, anchor and `mailto:` works, on the page and on `404.html`.
 7. `README.md` still describes the files and where content lives.
-
-## Known gaps
-
-Two places where today's site does not meet the standards above. They were found when the standards were written and are not fixed. Do not fix them as part of another change. Remove a line here once Will has had it fixed.
-
-- The four service cards are hidden in `styles.css` (`.card { opacity: 0 }`) and shown only by `script.js`, so they are invisible with JavaScript off. Check 3 fails on this today.
-- The service cards have `tabindex="0"` but do nothing when activated, and `.card:focus-visible` removes the outline.
 
 ## Advisor mode
 

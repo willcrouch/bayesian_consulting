@@ -5,10 +5,19 @@ Static one-page site for Bayesian Consulting LLC. Plain HTML / CSS / JS — no b
 ## Files
 
 ```
-index.html     # page structure & content
-styles.css     # all styles
-script.js      # hex grid, mobile nav, scroll reveal
-README.md      # this file
+index.html             # page structure & content
+styles.css             # all styles, and the font declarations
+script.js              # hex grid, mobile nav, entrance of the service cards
+404.html               # shown for an address that does not exist
+fonts/                 # the two fonts (three files) and their licences
+og-image.png           # picture shown when the address is shared (1200 x 630)
+apple-touch-icon.png   # icon shown when the site is saved to a phone's home screen
+robots.txt             # tells search engines they may index the site
+sitemap.xml            # lists the site's pages for search engines
+CNAME                  # the custom domain; do not edit or delete
+_config.yml            # keeps CLAUDE.md and README.md off the published site
+CLAUDE.md              # working rules for changes made with Claude
+README.md              # this file
 ```
 
 ## Run locally
@@ -29,7 +38,7 @@ Then visit http://localhost:8000.
 
 ## Deploy with GitHub Pages
 
-1. Create a repo (e.g. `bayesian-consulting-site`) and push these four files to `main`.
+1. Create a repo (e.g. `bayesian-consulting-site`) and push the files above to `main`.
 2. In the repo → **Settings** → **Pages**.
 3. Under **Build and deployment**, set **Source** to `Deploy from a branch`.
 4. Pick branch `main`, folder `/ (root)`. Save.
@@ -52,10 +61,14 @@ Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
 - **About blurb**: the `<section id="about">` block.
-- **Contact email** appears in three places: the email link, the footer link, and the email's `mailto:` href. Find/replace if it ever changes.
+- **Contact email** appears in three places: the contact link, the footer link, and the business-facts block in the `<head>`. Each link carries it twice, as the text shown and as the `mailto:` target. Find/replace if it ever changes.
+- **Page title and description** appear twice in the `<head>`: once for search engines (`<title>`, `description`) and once for link previews (`og:title`, `og:description`). Change both together.
+- **Share image**: `og-image.png` shows the headline. If the headline changes, the image needs redrawing.
 
 The color palette and type sizes live at the top of `styles.css` under `:root` — change values there to retheme the whole site.
 
+The fonts are served from `fonts/`, not from Google. The files hold Latin characters only. To change a font, replace its file and its `@font-face` block at the top of `styles.css`, and keep its licence text beside it.
+
 ## Browser support
 
-Modern evergreen browsers (Chrome, Edge, Firefox, Safari). The hexagon grid relies on `IntersectionObserver` and SVG, both ubiquitous since ~2018.
+Modern evergreen browsers (Chrome, Edge, Firefox, Safari). The hexagon grid is SVG drawn by `script.js`, and the entrance of the service cards uses `IntersectionObserver`; both have been ubiquitous since ~2018. With JavaScript off the page shows all of its content, without the grid and the entrance.
