@@ -94,13 +94,12 @@
     });
   }
 
-  // ---------- Reveal-on-scroll for cards & sections ----------
+  // ---------- Reveal-on-scroll for the service cards ----------
+  // A card is hidden only here, and only if it starts below the screen, so the
+  // cards stay visible when this script does not run.
   function setupReveal() {
-    const targets = document.querySelectorAll('.card, .section-head, .about-text, .about-facts, .contact-inner');
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(t => t.classList.add('in-view'));
-      return;
-    }
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -111,7 +110,11 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-    targets.forEach(t => io.observe(t));
+    document.querySelectorAll('.card').forEach(card => {
+      if (card.getBoundingClientRect().top < window.innerHeight) return;
+      card.classList.add('reveal');
+      io.observe(card);
+    });
   }
 
   // ---------- Footer year ----------

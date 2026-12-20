@@ -310,14 +310,20 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   position: relative;
   overflow: hidden;
   transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
-  opacity: 0;
-  transform: translateY(18px);
 }
-.card.in-view { opacity: 1; transform: none; }
-.card:nth-child(1) { transition-delay: .05s; }
-.card:nth-child(2) { transition-delay: .15s; }
-.card:nth-child(3) { transition-delay: .25s; }
-.card:nth-child(4) { transition-delay: .35s; }
+
+/* Entrance. script.js adds .reveal to the cards that start below the screen,
+   then .in-view as each one scrolls in. Without the script the cards are
+   simply visible. The stagger is an animation delay, so it does not slow hover. */
+.card.reveal:not(.in-view) { opacity: 0; transform: translateY(18px); }
+.card.reveal.in-view { animation: card-in .6s var(--ease) backwards; }
+.card.reveal.in-view:nth-child(1) { animation-delay: .05s; }
+.card.reveal.in-view:nth-child(2) { animation-delay: .15s; }
+.card.reveal.in-view:nth-child(3) { animation-delay: .25s; }
+.card.reveal.in-view:nth-child(4) { animation-delay: .35s; }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
 
 .card::before {
   content: "";
@@ -328,14 +334,13 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   transition: opacity .35s var(--ease);
   pointer-events: none;
 }
-.card:hover, .card:focus-visible {
+.card:hover {
   border-color: var(--accent-soft);
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   background: var(--surface);
-  outline: none;
 }
-.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card:hover::before { opacity: 1; }
 
 .card-icon {
   width: 56px;
@@ -525,14 +530,6 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 }
 .footer-mark svg { width: 18px; height: 21px; color: var(--accent); }
 
-/* ===== Animations on entry ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-}
-.reveal.in-view { opacity: 1; transform: none; }
-
 /* ===== Responsive ===== */
 @media (max-width: 880px) {
   .primary-nav { display: none; }
@@ -557,5 +554,8 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .card { opacity: 1; transform: none; }
+  /* script.js skips the card entrance under reduced motion. These two lines
+     cover a reader who switches it on while the page is open. */
+  .card.reveal:not(.in-view) { opacity: 1; transform: none; }
+  .card.reveal.in-view { animation: none; }
 }
