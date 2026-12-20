@@ -190,7 +190,7 @@ h3 {
   border-bottom: 1px solid var(--border);
   font-size: 1.05rem;
 }
-.mobile-nav.open { display: flex; }
+/* .mobile-nav.open is shown only at phone width: see the 880px block below. */
 
 /* ===== Hero ===== */
 .hero {
@@ -534,6 +534,7 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 @media (max-width: 880px) {
   .primary-nav { display: none; }
   .nav-toggle { display: inline-block; }
+  .mobile-nav.open { display: flex; }
   .cards { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-facts { position: static; }

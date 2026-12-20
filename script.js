@@ -92,6 +92,14 @@
     menu.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', close);
     });
+
+    // Escape closes the menu and puts focus back on the button that opened it.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
   }
 
   // ---------- Reveal-on-scroll for the service cards ----------
