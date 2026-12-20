@@ -60,7 +60,7 @@ GitHub will create a `CNAME` file in the repo automatically when you save the cu
 Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
-- **Current work and talks**: the `<section id="work">` block. Its two cards and the two talk titles describe a live engagement, so they need updating as it moves on.
+- **Current work and talks**: the `<section id="work">` block. Its four cards and the two talk titles describe a live engagement, so they need updating as it moves on.
 - **Figures above the Work cards**: the `<figure class="settle">` block. The five numbers are examples for the picture, not client data; the caption says so.
 - **Hero chart**: the `<svg class="hero-chart">` block near the top. It is a drawing with no text to edit, and it shows only on screens 1280px wide and up.
 - **About blurb**: the `<section id="about">` block.
