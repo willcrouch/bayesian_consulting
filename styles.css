@@ -404,6 +404,43 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
 
+/* ===== Work ===== */
+.work { border-bottom: 1px solid var(--border); }
+.work .card { background: var(--surface); }
+
+.talks {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px 64px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.talks-intro p:last-child {
+  color: var(--text-2);
+  margin: 0;
+}
+.talk-list li {
+  color: var(--text-2);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.talk-list li:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.talk-list strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
 /* ===== About ===== */
 .about-grid {
   display: grid;
@@ -456,6 +493,14 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   font-weight: 500;
   line-height: 1.4;
 }
+
+/* Links inside text. Navigation, buttons and the email pill have their own styles. */
+.about-facts a, .contact-alt a {
+  color: var(--accent-deep);
+  border-bottom: 1px solid var(--accent-soft);
+  transition: border-color .2s var(--ease);
+}
+.about-facts a:hover, .contact-alt a:hover { border-bottom-color: var(--accent-deep); }
 
 /* ===== Contact ===== */
 .contact {
@@ -515,6 +560,11 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   color: var(--accent);
   flex: none;
 }
+.contact-alt {
+  margin: 1.6rem 0 0;
+  color: var(--text-2);
+  font-size: 0.98rem;
+}
 
 /* ===== Footer ===== */
 .site-footer {
@@ -562,6 +612,7 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .nav-toggle { display: inline-block; }
   .mobile-nav.open { display: flex; }
   .cards { grid-template-columns: 1fr; }
+  .talks { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-facts { position: static; }
   .hero { padding-top: 60px; padding-bottom: 80px; }

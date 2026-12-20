@@ -60,7 +60,9 @@ GitHub will create a `CNAME` file in the repo automatically when you save the cu
 Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
+- **Current work and talks**: the `<section id="work">` block. Its two cards and the two talk titles describe a live engagement, so they need updating as it moves on.
 - **About blurb**: the `<section id="about">` block.
+- **LinkedIn address** appears in three places: the About facts box, the line under the contact email, and the business-facts block in the `<head>`.
 - **Contact email** appears in three places: the contact link, the footer link, and the business-facts block in the `<head>`. Each link carries it twice, as the text shown and as the `mailto:` target. Find/replace if it ever changes.
 - **Page title and description** appear twice in the `<head>`: once for search engines (`<title>`, `description`) and once for link previews (`og:title`, `og:description`). Change both together.
 - **Share image**: `og-image.png` shows the headline. If the headline changes, the image needs redrawing.
