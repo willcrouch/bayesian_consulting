@@ -412,6 +412,83 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 .work { border-bottom: 1px solid var(--border); }
 .work .card { background: var(--surface); }
 
+/* Four figures, one answer. An illustration: every tile shows without the
+   script, the four struck through and the one in the accent colour. script.js
+   only adds the entrance, with the same .reveal and .in-view classes as the cards. */
+.settle {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(180px, 230px);
+  align-items: center;
+  gap: 20px 24px;
+  margin: 0 0 48px;
+}
+.settle-sources {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.settle-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px 12px;
+}
+.settle-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.settle-fig {
+  position: relative;
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--text-3);
+}
+.settle-sources .settle-fig::after {
+  content: "";
+  position: absolute;
+  left: -4px; right: -4px;
+  top: 54%;
+  height: 1.5px;
+  background: var(--text-3);
+  transform-origin: left;
+}
+.settle-arrow {
+  width: 40px; height: 16px;
+  color: var(--accent);
+}
+.settle-one {
+  background: var(--accent-wash);
+  border-color: var(--accent-soft);
+}
+.settle-one .settle-label { color: var(--accent-deep); }
+.settle-one .settle-fig { font-size: 2.2rem; color: var(--accent-deep); }
+.settle figcaption {
+  grid-column: 1 / -1;
+  font-size: 0.88rem;
+  color: var(--text-3);
+}
+
+.settle.reveal:not(.in-view) .settle-tile,
+.settle.reveal:not(.in-view) .settle-arrow { opacity: 0; transform: translateY(18px); }
+.settle.reveal.in-view .settle-tile,
+.settle.reveal.in-view .settle-arrow { animation: card-in .5s var(--ease) backwards; }
+.settle.reveal.in-view .settle-tile:nth-child(2) { animation-delay: .12s; }
+.settle.reveal.in-view .settle-tile:nth-child(3) { animation-delay: .24s; }
+.settle.reveal.in-view .settle-tile:nth-child(4) { animation-delay: .36s; }
+.settle.reveal.in-view .settle-arrow { animation-delay: .6s; }
+.settle.reveal.in-view .settle-tile.settle-one { animation-delay: .8s; }
+.settle.reveal.in-view .settle-sources .settle-fig::after { animation: settle-strike .35s var(--ease) 1.3s backwards; }
+@keyframes settle-strike {
+  from { transform: scaleX(0); }
+}
+
 .talks {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -617,6 +694,13 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .mobile-nav.open { display: flex; }
   .cards { grid-template-columns: 1fr; }
   .talks { grid-template-columns: 1fr; }
+  .settle { grid-template-columns: 1fr; justify-items: center; }
+  .settle-sources { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  /* The arrow points down. The path turns, not the svg, so the entrance still works. */
+  .settle-arrow { overflow: visible; margin: 12px 0; }
+  .settle-arrow path { transform: rotate(90deg); transform-origin: 20px 8px; }
+  .settle-one { width: 100%; }
+  .settle figcaption { justify-self: start; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-facts { position: static; }
   .hero { padding-top: 60px; padding-bottom: 80px; }
@@ -640,9 +724,16 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
      cover a reader who switches it on while the page is open. */
   .card.reveal:not(.in-view) { opacity: 1; transform: none; }
   .card.reveal.in-view { animation: none; }
+  .settle.reveal:not(.in-view) .settle-tile,
+  .settle.reveal:not(.in-view) .settle-arrow { opacity: 1; transform: none; }
+  .settle.reveal.in-view .settle-tile,
+  .settle.reveal.in-view .settle-arrow,
+  .settle.reveal.in-view .settle-sources .settle-fig::after { animation: none; }
 }
 
 /* A printed page, or one saved as a PDF, shows every card, scrolled to or not. */
 @media print {
   .card.reveal:not(.in-view) { opacity: 1; transform: none; }
+  .settle.reveal:not(.in-view) .settle-tile,
+  .settle.reveal:not(.in-view) .settle-arrow { opacity: 1; transform: none; }
 }
