@@ -1,0 +1,8 @@
+# Local editor and Claude settings: not part of the site
+.vscode/
+.claude/settings.local.json
+
+# OS clutter
+Thumbs.db
+Desktop.ini
+.DS_Store

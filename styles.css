@@ -1,5 +1,31 @@
 /* ===== Bayesian Consulting — stylesheet ===== */
 
+/* ===== Fonts =====
+   Served from this site, not from Google. The files are the Latin subsets
+   Google Fonts serves; the licences sit beside them in fonts/. Manrope is
+   one variable file that covers every weight from 300 to 700. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/manrope-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
 :root {
   /* Surface & neutrals */
   --bg: #fafbfc;
@@ -11,7 +37,7 @@
   /* Text */
   --text: #16202b;
   --text-2: #4a5663;
-  --text-3: #768290;
+  --text-3: #697480; /* 4.6:1 on --bg, the lightest shade of this grey that passes WCAG AA */
 
   /* Accent — refined slate blue */
   --accent: #5a87b0;
@@ -190,7 +216,7 @@ h3 {
   border-bottom: 1px solid var(--border);
   font-size: 1.05rem;
 }
-.mobile-nav.open { display: flex; }
+/* .mobile-nav.open is shown only at phone width: see the 880px block below. */
 
 /* ===== Hero ===== */
 .hero {
@@ -310,14 +336,20 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   position: relative;
   overflow: hidden;
   transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
-  opacity: 0;
-  transform: translateY(18px);
 }
-.card.in-view { opacity: 1; transform: none; }
-.card:nth-child(1) { transition-delay: .05s; }
-.card:nth-child(2) { transition-delay: .15s; }
-.card:nth-child(3) { transition-delay: .25s; }
-.card:nth-child(4) { transition-delay: .35s; }
+
+/* Entrance. script.js adds .reveal to the cards that start below the screen,
+   then .in-view as each one scrolls in. Without the script the cards are
+   simply visible. The stagger is an animation delay, so it does not slow hover. */
+.card.reveal:not(.in-view) { opacity: 0; transform: translateY(18px); }
+.card.reveal.in-view { animation: card-in .6s var(--ease) backwards; }
+.card.reveal.in-view:nth-child(1) { animation-delay: .05s; }
+.card.reveal.in-view:nth-child(2) { animation-delay: .15s; }
+.card.reveal.in-view:nth-child(3) { animation-delay: .25s; }
+.card.reveal.in-view:nth-child(4) { animation-delay: .35s; }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
 
 .card::before {
   content: "";
@@ -328,14 +360,13 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   transition: opacity .35s var(--ease);
   pointer-events: none;
 }
-.card:hover, .card:focus-visible {
+.card:hover {
   border-color: var(--accent-soft);
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   background: var(--surface);
-  outline: none;
 }
-.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card:hover::before { opacity: 1; }
 
 .card-icon {
   width: 56px;
@@ -525,18 +556,11 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 }
 .footer-mark svg { width: 18px; height: 21px; color: var(--accent); }
 
-/* ===== Animations on entry ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-}
-.reveal.in-view { opacity: 1; transform: none; }
-
 /* ===== Responsive ===== */
 @media (max-width: 880px) {
   .primary-nav { display: none; }
   .nav-toggle { display: inline-block; }
+  .mobile-nav.open { display: flex; }
   .cards { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-facts { position: static; }
@@ -557,5 +581,13 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .card { opacity: 1; transform: none; }
+  /* script.js skips the card entrance under reduced motion. These two lines
+     cover a reader who switches it on while the page is open. */
+  .card.reveal:not(.in-view) { opacity: 1; transform: none; }
+  .card.reveal.in-view { animation: none; }
+}
+
+/* A printed page, or one saved as a PDF, shows every card, scrolled to or not. */
+@media print {
+  .card.reveal:not(.in-view) { opacity: 1; transform: none; }
 }
