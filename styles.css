@@ -1,5 +1,31 @@
 /* ===== Bayesian Consulting — stylesheet ===== */
 
+/* ===== Fonts =====
+   Served from this site, not from Google. The files are the Latin subsets
+   Google Fonts serves; the licences sit beside them in fonts/. Manrope is
+   one variable file that covers every weight from 300 to 700. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/manrope-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
 :root {
   /* Surface & neutrals */
   --bg: #fafbfc;
