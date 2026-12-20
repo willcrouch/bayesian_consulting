@@ -586,3 +586,8 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .card.reveal:not(.in-view) { opacity: 1; transform: none; }
   .card.reveal.in-view { animation: none; }
 }
+
+/* A printed page, or one saved as a PDF, shows every card, scrolled to or not. */
+@media print {
+  .card.reveal:not(.in-view) { opacity: 1; transform: none; }
+}
