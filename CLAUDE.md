@@ -74,7 +74,7 @@ Will wants more motion and interactivity on the site, a little at a time. The ai
 - Enhancement only. The page reads completely with JavaScript off and with motion off. A start state that hides or moves content goes under a class that JavaScript sets (the cards and the Work figures do this with `.reveal`), so a script that fails to load leaves everything visible.
 - CSS first. Use JavaScript only where CSS cannot do the job, and write it by hand. No animation libraries.
 - Animate `transform` and `opacity` only. They do not trigger layout, so they stay smooth on phones. Nothing shifts the layout after the page has loaded.
-- Use `var(--ease)`. Interface feedback (hover, focus, menu) runs 150 to 400 ms. Entrances run up to 800 ms and play once.
+- Use `var(--ease)`. Interface feedback (hover, focus, menu) runs 150 to 400 ms. Entrances run up to 800 ms and play once. The hero chart is the one exception, approved by Will on 2026-12-20: it plays its five updates once, over about 4 s, then holds.
 - Every effect has a `prefers-reduced-motion` fallback, in the block at the end of `styles.css`.
 - No sound, no autoplaying video, no scroll hijacking, no cursor replacement, and nothing that loops forever in the reader's line of sight.
 - Nothing from a third party without Will's yes: no analytics, trackers, embeds, CDN scripts or extra fonts. Each one costs privacy, speed and reliability. The page makes no outside request today.
