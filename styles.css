@@ -190,6 +190,10 @@ h3 {
 }
 .primary-nav a:hover { color: var(--text); }
 .primary-nav a:hover::after { transform: scaleX(1); }
+/* script.js sets aria-current on the link for the section being read. */
+.primary-nav a[aria-current] { color: var(--text); }
+.primary-nav a[aria-current]::after { transform: scaleX(1); }
+.mobile-nav a[aria-current] { color: var(--accent-deep); }
 
 .nav-toggle { display: none; padding: 8px; }
 .nav-toggle span {

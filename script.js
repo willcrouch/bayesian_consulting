@@ -125,6 +125,29 @@
     });
   }
 
+  // ---------- Mark the section being read in the header nav ----------
+  // The current section is the one that crosses a line 40% of the way down
+  // the screen. In the hero no link is marked.
+  function watchSections() {
+    if (!('IntersectionObserver' in window)) return;
+    const links = Array.from(document.querySelectorAll('.primary-nav a[href^="#"], .mobile-nav a[href^="#"]'));
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
+    if (!links.length || !sections.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const here = '#' + entry.target.id;
+        links.forEach(a => {
+          if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-40% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(s => io.observe(s));
+  }
+
   // ---------- Footer year ----------
   function setYear() {
     const el = document.getElementById('year');
@@ -146,6 +169,7 @@
     watchHeader();
     setupMobileNav();
     setupReveal();
+    watchSections();
     setYear();
     watchResize();
   }
