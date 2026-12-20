@@ -11,7 +11,7 @@
   /* Text */
   --text: #16202b;
   --text-2: #4a5663;
-  --text-3: #768290;
+  --text-3: #697480; /* 4.6:1 on --bg, the lightest shade of this grey that passes WCAG AA */
 
   /* Accent — refined slate blue */
   --accent: #5a87b0;
