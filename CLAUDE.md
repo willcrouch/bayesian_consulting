@@ -10,7 +10,7 @@ Prospective clients judge the firm by this page, so the standard is a small site
 |---|---|
 | `index.html` | All content and structure |
 | `styles.css` | All styles and the font declarations. Colours, fonts, radius, shadow and easing are variables under `:root` |
-| `script.js` | All behaviour: hero hex grid, mobile menu, entrance of the service cards, footer year |
+| `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards and of the figures in the Work section, footer year |
 | `404.html` | The page shown for an address that does not exist. Its paths start with `/` because it is served at any depth |
 | `fonts/` | The two fonts (three files) and their licence texts |
 | `og-image.png`, `apple-touch-icon.png` | The link-preview picture and the phone home-screen icon |
@@ -52,7 +52,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 ### CSS
 
 - Use the variables under `:root`. A new colour, font or spacing scale is a design decision for Will, not a detail of a change.
-- Build every change for phone and desktop together. The breakpoints are 880px and 520px.
+- Build every change for phone and desktop together. The breakpoints are 880px and 520px. One more, at 1280px, only switches the hero chart on: narrower screens have no room for it beside the headline.
 - Body text meets WCAG AA contrast (4.5:1), and keyboard focus is always visible.
 
 ### JavaScript
@@ -71,7 +71,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 Will wants more motion and interactivity on the site, a little at a time. The aim is a page that feels considered, not busy: a visitor should notice the quality, not the effects.
 
 - One effect per branch. Before building it, tell Will what it does, where it sits, and what it adds (lines of code, anything loaded).
-- Enhancement only. The page reads completely with JavaScript off and with motion off. A start state that hides or moves content goes under a class that JavaScript sets (the service cards do this with `.reveal`), so a script that fails to load leaves everything visible.
+- Enhancement only. The page reads completely with JavaScript off and with motion off. A start state that hides or moves content goes under a class that JavaScript sets (the cards and the Work figures do this with `.reveal`), so a script that fails to load leaves everything visible.
 - CSS first. Use JavaScript only where CSS cannot do the job, and write it by hand. No animation libraries.
 - Animate `transform` and `opacity` only. They do not trigger layout, so they stay smooth on phones. Nothing shifts the layout after the page has loaded.
 - Use `var(--ease)`. Interface feedback (hover, focus, menu) runs 150 to 400 ms. Entrances run up to 800 ms and play once.

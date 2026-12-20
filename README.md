@@ -7,7 +7,7 @@ Static one-page site for Bayesian Consulting LLC. Plain HTML / CSS / JS — no b
 ```
 index.html             # page structure & content
 styles.css             # all styles, and the font declarations
-script.js              # hex grid, mobile nav, entrance of the service cards
+script.js              # hex grid, mobile nav, nav mark for the section being read, entrances
 404.html               # shown for an address that does not exist
 fonts/                 # the two fonts (three files) and their licences
 og-image.png           # picture shown when the address is shared (1200 x 630)
@@ -61,6 +61,8 @@ Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
 - **Current work and talks**: the `<section id="work">` block. Its two cards and the two talk titles describe a live engagement, so they need updating as it moves on.
+- **Figures above the Work cards**: the `<figure class="settle">` block. The five numbers are examples for the picture, not client data; the caption says so.
+- **Hero chart**: the `<svg class="hero-chart">` block near the top. It is a drawing with no text to edit, and it shows only on screens 1280px wide and up.
 - **About blurb**: the `<section id="about">` block.
 - **LinkedIn address** appears in three places: the About facts box, the line under the contact email, and the business-facts block in the `<head>`.
 - **Contact email** appears in three places: the contact link, the footer link, and the business-facts block in the `<head>`. Each link carries it twice, as the text shown and as the `mailto:` target. Find/replace if it ever changes.
@@ -73,4 +75,4 @@ The fonts are served from `fonts/`, not from Google. The files hold Latin charac
 
 ## Browser support
 
-Modern evergreen browsers (Chrome, Edge, Firefox, Safari). The hexagon grid is SVG drawn by `script.js`, and the entrance of the service cards uses `IntersectionObserver`; both have been ubiquitous since ~2018. With JavaScript off the page shows all of its content, without the grid and the entrance.
+Modern evergreen browsers (Chrome, Edge, Firefox, Safari). The hexagon grid is SVG drawn by `script.js`, and the entrances and the nav mark use `IntersectionObserver`; both have been ubiquitous since ~2018. With JavaScript off the page shows all of its content, without the grid, the entrances and the nav mark.
