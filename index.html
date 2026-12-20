@@ -76,6 +76,25 @@
     <section id="top" class="hero">
       <svg class="hex-field" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
       <div class="hero-glow" aria-hidden="true"></div>
+      <!-- Decorative. A prior narrows into a posterior as five data points arrive.
+           The posterior is the prior's own curve, moved and rescaled by the
+           normal-normal update (prior mean 150, sd 50; data sd 40). The steps
+           are the keyframes of hc-update in styles.css. -->
+      <svg class="hero-chart" viewBox="0 0 360 220" aria-hidden="true">
+        <line class="hc-base" x1="0" y1="180" x2="360" y2="180"/>
+        <path class="hc-prior" d="M0,179.4 L6,179.2 L12,178.9 L18,178.5 L24,177.9 L30,177.2 L36,176.3 L42,175.1 L48,173.8 L54,172.1 L60,170.1 L66,167.8 L72,165.2 L78,162.3 L84,159.1 L90,155.7 L96,152.1 L102,148.5 L108,144.9 L114,141.4 L120,138.2 L126,135.4 L132,133.1 L138,131.4 L144,130.4 L150,130.0 L156,130.4 L162,131.4 L168,133.1 L174,135.4 L180,138.2 L186,141.4 L192,144.9 L198,148.5 L204,152.1 L210,155.7 L216,159.1 L222,162.3 L228,165.2 L234,167.8 L240,170.1 L246,172.1 L252,173.8 L258,175.1 L264,176.3 L270,177.2 L276,177.9 L282,178.5 L288,178.9 L294,179.2 L300,179.4"/>
+        <path class="hc-post" d="M0,179.4 L6,179.2 L12,178.9 L18,178.5 L24,177.9 L30,177.2 L36,176.3 L42,175.1 L48,173.8 L54,172.1 L60,170.1 L66,167.8 L72,165.2 L78,162.3 L84,159.1 L90,155.7 L96,152.1 L102,148.5 L108,144.9 L114,141.4 L120,138.2 L126,135.4 L132,133.1 L138,131.4 L144,130.4 L150,130.0 L156,130.4 L162,131.4 L168,133.1 L174,135.4 L180,138.2 L186,141.4 L192,144.9 L198,148.5 L204,152.1 L210,155.7 L216,159.1 L222,162.3 L228,165.2 L234,167.8 L240,170.1 L246,172.1 L252,173.8 L258,175.1 L264,176.3 L270,177.2 L276,177.9 L282,178.5 L288,178.9 L294,179.2 L300,179.4"/>
+        <g class="hc-dots">
+          <circle cx="248" cy="180" r="3.5"/>
+          <circle cx="216" cy="180" r="3.5"/>
+          <circle cx="242" cy="180" r="3.5"/>
+          <circle cx="225" cy="180" r="3.5"/>
+          <circle cx="234" cy="180" r="3.5"/>
+        </g>
+        <text class="hc-label" x="62" y="150" text-anchor="middle">Prior</text>
+        <text class="hc-label" x="233" y="204" text-anchor="middle">Data</text>
+        <text class="hc-label hc-label-post" x="223.6" y="18" text-anchor="middle">Posterior</text>
+      </svg>
       <div class="container hero-inner">
         <p class="eyebrow">Applied mathematics · Operations · Finance</p>
         <h1>Mathematical <em>precision</em><br>for business decisions.</h1>
