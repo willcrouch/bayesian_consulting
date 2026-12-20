@@ -103,26 +103,36 @@
   }
 
   // ---------- Reveal-on-scroll for the cards, the figures illustration and the About chart ----------
-  // A block is hidden only here, and only if it starts below the screen, so
-  // everything stays visible when this script does not run.
+  // A block is hidden only here, so everything stays visible when this script
+  // does not run. Cards and figures are hidden only if they start below the
+  // screen.
   function setupReveal() {
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const io = new IntersectionObserver((entries) => {
+    const show = (entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    };
 
-    document.querySelectorAll('.card, .settle, .fit-chart').forEach(block => {
+    const io = new IntersectionObserver(show, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.card, .settle').forEach(block => {
       if (block.getBoundingClientRect().top < window.innerHeight) return;
       block.classList.add('reveal');
       io.observe(block);
     });
+
+    // The About chart plays in steps, so it waits until most of it is on
+    // screen. It plays wherever the page was opened, like the hero chart.
+    const chart = document.querySelector('.fit-chart');
+    if (chart) {
+      chart.classList.add('reveal');
+      new IntersectionObserver(show, { threshold: 0.6 }).observe(chart);
+    }
   }
 
   // ---------- Mark the section being read in the header nav ----------

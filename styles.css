@@ -661,10 +661,13 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 
 /* About chart: a line fitted to data and carried forward. Decoration. The
    styles here are the finished picture, so it shows without the script.
-   script.js adds the entrance with the same .reveal and .in-view classes as
-   the cards: the points land, the line draws through them, then the forecast
-   and its interval run out to the right. Only transform and opacity animate.
-   The two origins are the left ends of the two lines in index.html. */
+   script.js adds the animation with the same .reveal and .in-view classes as
+   the cards, once most of the chart is on screen. It plays once, in steps,
+   like the hero chart: the points arrive one at a time and the line is fitted
+   again after each, then the interval appears and the forecast runs out to
+   the right. Only transform and opacity animate. The fitted line is the
+   finished line under a transform, and the two origins are the left ends of
+   the two lines in index.html. */
 .fit-chart { display: block; width: 100%; height: auto; overflow: visible; }
 .fc-now { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 4; }
 .fc-band { fill: var(--accent-mist); }
@@ -680,25 +683,42 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 .fc-label-band { fill: var(--accent-deep); }
 
 .fit-chart.reveal:not(.in-view) .fc-plot { opacity: 0; }
-.fit-chart.reveal.in-view .fc-dots circle { animation: fc-dot .3s var(--ease) backwards; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(2) { animation-delay: .035s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(3) { animation-delay: .07s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(4) { animation-delay: .105s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(5) { animation-delay: .14s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(6) { animation-delay: .175s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(7) { animation-delay: .21s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(8) { animation-delay: .245s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(9) { animation-delay: .28s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(10) { animation-delay: .315s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(11) { animation-delay: .35s; }
-.fit-chart.reveal.in-view .fc-dots circle:nth-child(12) { animation-delay: .385s; }
-.fit-chart.reveal.in-view .fc-fit { animation: fc-grow .5s var(--ease) .4s backwards; }
-.fit-chart.reveal.in-view .fc-band-data { animation: hc-fade .5s var(--ease) .4s backwards; }
-.fit-chart.reveal.in-view .fc-fore { animation: fc-grow .6s var(--ease) .9s backwards; }
-.fit-chart.reveal.in-view .fc-band-fore { animation: fc-sweep .6s var(--ease) .9s backwards; }
-.fit-chart.reveal.in-view .fc-label-band { animation: hc-fade .4s var(--ease) 1.3s backwards; }
+/* A point every 0.22 s. */
+.fit-chart.reveal.in-view .fc-dots circle { animation: fc-dot .3s var(--ease) .3s backwards; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(2) { animation-delay: .52s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(3) { animation-delay: .74s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(4) { animation-delay: .96s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(5) { animation-delay: 1.18s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(6) { animation-delay: 1.4s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(7) { animation-delay: 1.62s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(8) { animation-delay: 1.84s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(9) { animation-delay: 2.06s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(10) { animation-delay: 2.28s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(11) { animation-delay: 2.5s; }
+.fit-chart.reveal.in-view .fc-dots circle:nth-child(12) { animation-delay: 2.72s; }
+.fit-chart.reveal.in-view .fc-fit { animation: fc-fit 2.42s var(--ease) .58s backwards; }
+.fit-chart.reveal.in-view .fc-band-data { animation: hc-fade .5s var(--ease) 3s backwards; }
+.fit-chart.reveal.in-view .fc-fore { animation: fc-grow .8s var(--ease) 3.3s backwards; }
+.fit-chart.reveal.in-view .fc-band-fore { animation: fc-sweep .8s var(--ease) 3.3s backwards; }
+.fit-chart.reveal.in-view .fc-label-band { animation: hc-fade .4s var(--ease) 3.9s backwards; }
 @keyframes fc-dot {
   from { opacity: 0; transform: translateY(-10px); }
+}
+/* One step for each point from the second on: the least-squares line through
+   the points so far, drawn as far as the newest one. */
+@keyframes fc-fit {
+  0% { opacity: 0; transform: translate(0, -1.24px) skewY(-25.43deg) scale(0.1304); }
+  5%, 9.09% { opacity: 1; transform: translate(0, -1.24px) skewY(-25.43deg) scale(0.1304); }
+  14.09%, 18.18% { transform: translate(0, -14.95px) skewY(21.33deg) scale(0.2174); }
+  23.18%, 27.27% { transform: translate(0, -10.62px) skewY(11.04deg) scale(0.3043); }
+  32.27%, 36.36% { transform: translate(0, -12.69px) skewY(14.99deg) scale(0.3913); }
+  41.36%, 45.45% { transform: translate(0, -9.66px) skewY(10.25deg) scale(0.4783); }
+  50.45%, 54.55% { transform: translate(0, -10.24px) skewY(11.02deg) scale(0.5652); }
+  59.55%, 63.64% { transform: translate(0, -3.61px) skewY(3.16deg) scale(0.6522); }
+  68.64%, 72.73% { transform: translate(0, -2.85px) skewY(2.36deg) scale(0.7391); }
+  77.73%, 81.82% { transform: translate(0, -3.24px) skewY(2.73deg) scale(0.8261); }
+  86.82%, 90.91% { transform: translate(0, -0.82px) skewY(0.65deg) scale(0.913); }
+  95.91%, 100% { transform: translate(0, 0) skewY(0deg) scale(1); }
 }
 @keyframes fc-grow {
   from { opacity: 0; transform: scale(0); }
