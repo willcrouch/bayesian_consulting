@@ -102,7 +102,7 @@
     });
   }
 
-  // ---------- Reveal-on-scroll for the cards and the figures illustration ----------
+  // ---------- Reveal-on-scroll for the cards, the figures illustration and the About chart ----------
   // A block is hidden only here, and only if it starts below the screen, so
   // everything stays visible when this script does not run.
   function setupReveal() {
@@ -118,7 +118,7 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.card, .settle').forEach(block => {
+    document.querySelectorAll('.card, .settle, .fit-chart').forEach(block => {
       if (block.getBoundingClientRect().top < window.innerHeight) return;
       block.classList.add('reveal');
       io.observe(block);

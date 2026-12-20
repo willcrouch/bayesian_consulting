@@ -287,6 +287,37 @@
           <p>The work starts with the data: what each number means, how it is created, and which system is right. Models and purchases come after that.</p>
           <p>Based in Miami, FL. Available for project-based and fractional engagements.</p>
         </div>
+        <!-- Decoration: a line fitted to data and carried forward. The twelve
+             points are examples from a seeded random generator, not client
+             data. The line is the least-squares fit through them and the band
+             is its 95% prediction interval, which widens past the last point. -->
+        <svg class="fit-chart" viewBox="0 0 400 232" aria-hidden="true">
+          <line class="fc-base" x1="0" y1="208" x2="400" y2="208"/>
+          <line class="fc-now" x1="228.5" y1="20" x2="228.5" y2="208"/>
+          <g class="fc-plot">
+            <polygon class="fc-band fc-band-data" points="10,142.5 19.5,140.2 29,137.8 38.5,135.3 48,132.9 57.5,130.4 67,127.8 76.5,125.2 86,122.6 95.5,120 105,117.3 114.5,114.6 124,111.8 133.5,109 143,106.2 152.5,103.3 162,100.4 171.5,97.4 181,94.4 190.5,91.4 200,88.3 209.5,85.2 219,82.1 228.5,78.9 229.1,78.7 229.1,131.9 228.5,132 219,134.4 209.5,136.8 200,139.3 190.5,141.8 181,144.4 171.5,146.9 162,149.5 152.5,152.2 143,154.9 133.5,157.6 124,160.4 114.5,163.2 105,166 95.5,168.9 86,171.8 76.5,174.8 67,177.8 57.5,180.8 48,183.9 38.5,187 29,190.1 19.5,193.2 10,196.4"/>
+            <polygon class="fc-band fc-band-fore" points="228.5,78.9 238,75.7 247.5,72.5 257,69.3 266.5,66 276,62.7 285.5,59.4 295,56 304.5,52.7 314,49.3 323.5,45.9 333,42.4 342.5,39 352,35.6 361.5,32.1 371,28.6 380.5,25.1 390,21.6 390,94.7 380.5,96.7 371,98.8 361.5,100.9 352,103 342.5,105.1 333,107.2 323.5,109.4 314,111.5 304.5,113.7 295,115.9 285.5,118.2 276,120.4 266.5,122.7 257,125 247.5,127.3 238,129.6 228.5,132"/>
+            <line class="fc-line fc-fit" x1="10" y1="169.5" x2="228.5" y2="105.5"/>
+            <line class="fc-line fc-fore" x1="228.5" y1="105.5" x2="390" y2="58.1"/>
+            <g class="fc-dots">
+              <circle cx="19.5" cy="161" r="3.5"/>
+              <circle cx="38.5" cy="146.4" r="3.5"/>
+              <circle cx="57.5" cy="164.7" r="3.5"/>
+              <circle cx="76.5" cy="148.6" r="3.5"/>
+              <circle cx="95.5" cy="157.4" r="3.5"/>
+              <circle cx="114.5" cy="142.6" r="3.5"/>
+              <circle cx="133.5" cy="148.4" r="3.5"/>
+              <circle cx="152.5" cy="113.4" r="3.5"/>
+              <circle cx="171.5" cy="123.5" r="3.5"/>
+              <circle cx="190.5" cy="123.4" r="3.5"/>
+              <circle cx="209.5" cy="102.1" r="3.5"/>
+              <circle cx="228.5" cy="101.5" r="3.5"/>
+            </g>
+            <text class="fc-label fc-label-band" x="390" y="130" text-anchor="end">95% interval</text>
+          </g>
+          <text class="fc-label" x="119" y="226" text-anchor="middle">Data</text>
+          <text class="fc-label" x="309" y="226" text-anchor="middle">Forecast</text>
+        </svg>
         <aside class="about-facts" aria-label="Quick facts">
           <dl>
             <div class="fact">
