@@ -12,7 +12,7 @@ Prospective clients judge the firm by this page, so the standard is a small site
 | `styles.css` | All styles and the font declarations. Colours, fonts, radius, shadow and easing are variables under `:root` |
 | `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards, of the figures in the Work section, of the headshot and of the About chart, footer year |
 | `404.html` | The page shown for an address that does not exist. Its paths start with `/` because it is served at any depth |
-| `fonts/` | The two fonts (three files) and their licence texts |
+| `fonts/` | The two fonts (one file each) and their licence texts |
 | `og-image.png`, `apple-touch-icon.png` | The link-preview picture and the phone home-screen icon |
 | `headshot.webp` | Will's photo beside his name in About: a 216-pixel square, shown as a 72-pixel circle |
 | `robots.txt`, `sitemap.xml` | For search engines. A new page gets an entry in `sitemap.xml` |
@@ -55,6 +55,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 - Use the variables under `:root`. A new colour, font or spacing scale is a design decision for Will, not a detail of a change.
 - Build every change for phone and desktop together. The breakpoints are 880px and 520px. One more, at 1280px, only switches the hero chart on: narrower screens have no room for it beside the headline.
 - Body text meets WCAG AA contrast (4.5:1), and keyboard focus is always visible.
+- No italics anywhere (Will, 2026-12-21: "remove all italics and use bolding or just color changes"). Emphasis is a change of colour, `--accent-deep`, set once on `em`. The serif has a single weight, so it is not bolded; bold is for the sans, which has real bold weights. The link-preview picture repeats the headline, so it is redrawn when that styling changes.
 
 ### JavaScript
 
@@ -64,7 +65,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 
 ### Weight
 
-- The page loads seven files, all its own: the HTML, the stylesheet, the script, three fonts and the headshot. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
+- The page loads six files, all its own: the HTML, the stylesheet, the script, two fonts and the headshot. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
 - SVG for marks and icons. WebP or AVIF for photos, sized to the largest width they are shown at, with `loading="lazy"` below the first screen.
 
 ## Adding flair
