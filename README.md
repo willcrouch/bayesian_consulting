@@ -12,6 +12,7 @@ script.js              # hex grid, mobile nav, nav mark for the section being re
 fonts/                 # the two fonts (three files) and their licences
 og-image.png           # picture shown when the address is shared (1200 x 630)
 apple-touch-icon.png   # icon shown when the site is saved to a phone's home screen
+headshot.webp          # Will's photo beside his name in About (216 x 216, shown as a circle)
 robots.txt             # tells search engines they may index the site
 sitemap.xml            # lists the site's pages for search engines
 CNAME                  # the custom domain; do not edit or delete
@@ -60,10 +61,11 @@ GitHub will create a `CNAME` file in the repo automatically when you save the cu
 Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
-- **Current work and talks**: the `<section id="work">` block. Its four cards and the two talk titles describe a live engagement, so they need updating as it moves on.
+- **Current work and talks**: the `<section id="work">` block. Its four cards describe a live engagement, so they need updating as it moves on. The Speaking block under them holds a "coming soon" note until there are talks to list.
 - **Figures above the Work cards**: the `<figure class="settle">` block. The five numbers are examples for the picture, not client data; the caption says so.
 - **Hero chart**: the `<svg class="hero-chart">` block near the top. It is a drawing with no text to edit, and it shows only on screens 1280px wide and up.
 - **About blurb**: the `<section id="about">` block.
+- **Headshot**: `headshot.webp`, shown as a circle beside the name in About. To change it, replace the file with another square WebP of the same name, about 216 pixels wide. The full-size photo it was cut from stays out of the repo (see `.gitignore`).
 - **About chart**: the `<svg class="fit-chart">` block above the facts box. Its twelve points are examples from a random generator, not client data. The line and the band are computed from those points, so they cannot be edited by hand: changing a point means recomputing both.
 - **LinkedIn address** appears in three places: the About facts box, the line under the contact email, and the business-facts block in the `<head>`.
 - **Contact email** appears in three places: the contact link, the footer link, and the business-facts block in the `<head>`. Each link carries it twice, as the text shown and as the `mailto:` target. Find/replace if it ever changes.

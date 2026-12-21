@@ -2,6 +2,9 @@
 .vscode/
 .claude/settings.local.json
 
+# The full-size photo that headshot.jpg was cut from: kept out of the public repo
+IMG_0775proof.jpg
+
 # OS clutter
 Thumbs.db
 Desktop.ini

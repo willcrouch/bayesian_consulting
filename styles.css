@@ -569,22 +569,12 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   padding-top: 40px;
   border-top: 1px solid var(--border);
 }
-.talks-intro p:last-child {
+.talks .eyebrow { margin: 0; }
+.talk-note {
   color: var(--text-2);
   margin: 0;
 }
-.talk-list li {
-  color: var(--text-2);
-  padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-}
-.talk-list li:last-child {
-  padding-bottom: 0;
-  margin-bottom: 0;
-  border-bottom: 0;
-}
-.talk-list strong {
+.talk-note strong {
   display: block;
   font-family: var(--serif);
   font-weight: 400;
@@ -605,7 +595,29 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 .about-text { grid-column: 1; grid-row: 1 / span 2; }
 .fit-chart { grid-column: 2; grid-row: 1; }
 .about-facts { grid-column: 2; grid-row: 2; }
-.about-text h2 { margin-bottom: 1.5rem; }
+/* The headshot sits beside the name, cropped to a circle. */
+.about-name {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 1.5rem;
+}
+.about-name h2 { margin: 0; }
+.headshot {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+}
+/* Entrance, set by script.js like the cards: without the script the photo simply shows. */
+.headshot.reveal:not(.in-view) { opacity: 0; transform: scale(.7); }
+.headshot.reveal.in-view { animation: headshot-in .7s var(--ease) backwards; }
+@keyframes headshot-in {
+  from { opacity: 0; transform: scale(.7); }
+}
 .about-text p {
   color: var(--text-2);
   font-size: 1.05rem;
@@ -880,6 +892,8 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .settle.reveal.in-view .settle-tile,
   .settle.reveal.in-view .settle-arrow,
   .settle.reveal.in-view .settle-sources .settle-fig::after { animation: none; }
+  .headshot.reveal:not(.in-view) { opacity: 1; transform: none; }
+  .headshot.reveal.in-view { animation: none; }
   /* The hero chart shows its finished picture at once. So does the About chart. */
   .hero-chart * { animation: none; }
   .fit-chart.reveal:not(.in-view) .fc-plot { opacity: 1; }
@@ -895,4 +909,5 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .settle.reveal:not(.in-view) .settle-tile,
   .settle.reveal:not(.in-view) .settle-arrow { opacity: 1; transform: none; }
   .fit-chart.reveal:not(.in-view) .fc-plot { opacity: 1; }
+  .headshot.reveal:not(.in-view) { opacity: 1; transform: none; }
 }
