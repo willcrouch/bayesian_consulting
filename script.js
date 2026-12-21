@@ -102,7 +102,7 @@
     });
   }
 
-  // ---------- Reveal-on-scroll for the cards, the figures illustration and the About chart ----------
+  // ---------- Reveal-on-scroll for the cards, the figures illustration, the headshot and the About chart ----------
   // A block is hidden only here, so everything stays visible when this script
   // does not run. Cards and figures are hidden only if they start below the
   // screen.
@@ -126,8 +126,17 @@
       io.observe(block);
     });
 
-    // The About chart plays in steps, so it waits until most of it is on
-    // screen. It plays wherever the page was opened, like the hero chart.
+    // The headshot and the About chart play wherever the page was opened,
+    // like the hero chart. The headshot waits until it is on screen and clear
+    // of the bottom edge, so its entrance is seen. The threshold is 0.9, not
+    // 1: a small scaled element can measure a hair under 1 and never fire.
+    const photo = document.querySelector('.headshot');
+    if (photo) {
+      photo.classList.add('reveal');
+      new IntersectionObserver(show, { threshold: 0.9, rootMargin: '0px 0px -10% 0px' }).observe(photo);
+    }
+
+    // The About chart plays in steps, so it waits until most of it is on screen.
     const chart = document.querySelector('.fit-chart');
     if (chart) {
       chart.classList.add('reveal');

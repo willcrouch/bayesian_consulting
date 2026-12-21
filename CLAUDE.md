@@ -10,10 +10,11 @@ Prospective clients judge the firm by this page, so the standard is a small site
 |---|---|
 | `index.html` | All content and structure |
 | `styles.css` | All styles and the font declarations. Colours, fonts, radius, shadow and easing are variables under `:root` |
-| `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards, of the figures in the Work section and of the About chart, footer year |
+| `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards, of the figures in the Work section, of the headshot and of the About chart, footer year |
 | `404.html` | The page shown for an address that does not exist. Its paths start with `/` because it is served at any depth |
 | `fonts/` | The two fonts (three files) and their licence texts |
 | `og-image.png`, `apple-touch-icon.png` | The link-preview picture and the phone home-screen icon |
+| `headshot.webp` | Will's photo beside his name in About: a 216-pixel square, shown as a 72-pixel circle |
 | `robots.txt`, `sitemap.xml` | For search engines. A new page gets an entry in `sitemap.xml` |
 | `CNAME` | The custom domain. Do not edit or delete it |
 | `_config.yml` | Keeps `CLAUDE.md` and `README.md` off the published site |
@@ -63,7 +64,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 
 ### Weight
 
-- The page loads six files, all its own: the HTML, the stylesheet, the script and three fonts. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
+- The page loads seven files, all its own: the HTML, the stylesheet, the script, three fonts and the headshot. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
 - SVG for marks and icons. WebP or AVIF for photos, sized to the largest width they are shown at, with `loading="lazy"` below the first screen.
 
 ## Adding flair
