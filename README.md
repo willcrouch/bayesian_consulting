@@ -9,7 +9,7 @@ index.html             # page structure & content
 styles.css             # all styles, and the font declarations
 script.js              # hex grid, mobile nav, nav mark for the section being read, entrances
 404.html               # shown for an address that does not exist
-fonts/                 # the two fonts (three files) and their licences
+fonts/                 # the two fonts (one file each) and their licences
 og-image.png           # picture shown when the address is shared (1200 x 630)
 apple-touch-icon.png   # icon shown when the site is saved to a phone's home screen
 headshot.webp          # Will's photo beside his name in About (216 x 216, shown as a circle)
@@ -71,6 +71,7 @@ Almost everything you'll want to change is in `index.html`:
 - **Contact email** appears in three places: the contact link, the footer link, and the business-facts block in the `<head>`. Each link carries it twice, as the text shown and as the `mailto:` target. Find/replace if it ever changes.
 - **Page title and description** appear twice in the `<head>`: once for search engines (`<title>`, `description`) and once for link previews (`og:title`, `og:description`). Change both together.
 - **Share image**: `og-image.png` shows the headline. If the headline changes, the image needs redrawing.
+- **Emphasized words**: the blue words in the headings, the wordmark, and the footer line are wrapped in `<em>`. They show in the accent color and upright; the site uses no italics.
 
 The color palette and type sizes live at the top of `styles.css` under `:root` — change values there to retheme the whole site.
 
