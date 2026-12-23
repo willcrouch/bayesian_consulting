@@ -2,10 +2,10 @@
 
 .slide .speaker { margin: 1rem 0 0; color: var(--text-2); }
 
-/* ===== CPI and M2 chart =====
+/* ===== Core PCE and M2 chart =====
    The drawing stretches to its box; the labels are ordinary text placed over
    it by percentages, so they stay readable on a phone. */
-#cpi-m2 h2 { margin-bottom: 1rem; }
+#pce-m2 h2 { margin-bottom: 1rem; }
 .chart p { margin: 0; }
 .chart .chart-head {
   display: flex;
@@ -17,7 +17,7 @@
 }
 .key { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
 .key::before { content: ""; width: 1.4rem; height: 3px; border-radius: 2px; background: var(--text); }
-.key-cpi::before { background: var(--accent); }
+.key-pce::before { background: var(--accent); }
 .chart-note { color: var(--text-3); font-variant-numeric: tabular-nums; }
 
 .plot {
@@ -32,7 +32,7 @@
 .zero { stroke: var(--text-3); stroke-width: 1; }
 .plot polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .line-m2 { stroke: var(--text); }
-.line-cpi { stroke: var(--accent); }
+.line-pce { stroke: var(--accent); }
 
 .y-label, .x-label, .mark, .cursor { position: absolute; }
 .y-label, .x-label { font-size: .82rem; line-height: 1; color: var(--text-3); }
@@ -44,10 +44,23 @@
   left: var(--x);
   top: var(--y);
   transform: translate(-50%, calc(-100% - 9px));
+  padding-bottom: var(--lift, 0px);
   font-size: .9rem;
   font-weight: 700;
   line-height: 1;
+  text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg);
 }
+/* A year lifted clear of the other line keeps a thin line down to its dot. */
+.mark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 1px;
+  height: var(--lift, 0px);
+  background: var(--accent);
+}
+.mark-lift { --lift: 5vh; }
 .mark::after {
   content: "";
   position: absolute;
@@ -59,12 +72,12 @@
   background: var(--text);
   box-shadow: 0 0 0 2px var(--bg);
 }
-.mark-cpi { color: var(--accent-deep); }
-.mark-cpi::after { background: var(--accent-deep); }
+.mark-pce { color: var(--accent-deep); }
+.mark-pce::after { background: var(--accent-deep); }
 .mark-low { transform: translate(-50%, 9px); }
 .mark-low::after { bottom: auto; top: -14px; }
-.mark-side { transform: translate(11px, -50%); }
-.mark-side::after { left: -11px; bottom: 50%; margin-bottom: -5px; }
+.mark-side { transform: translate(9px, calc(-100% - 2px)); }
+.mark-side::after { left: -9px; bottom: -7px; }
 
 .cursor {
   top: 0; bottom: 0;
@@ -151,9 +164,12 @@
   .plot { margin-left: 2.3rem; margin-right: 1rem; }
   .x-minor { display: none; }
   /* No room for every year: only the pair that has just come up is named, the
-     CPI year a line above the M2 year. The other dots stay. */
+     core PCE year a line above the M2 year. The other dots stay. */
   .mark { font-size: 0; }
-  .mark-cpi:not(.mark-low, .mark-side) { padding-bottom: 24px; }
+  .mark-pce { --lift: calc(4.3vh + 17px); }
+  .mark-low, .mark-side { --lift: 0px; }
+  .mark::before { opacity: 0; }
+  [data-at="1"] .mark[data-from="1"]::before, [data-at="2"] .mark[data-from="2"]::before { opacity: 1; }
   [data-at="1"] .mark[data-from="1"], [data-at="2"] .mark[data-from="2"],
   [data-at="3"] .mark[data-from="3"], [data-at="4"] .mark[data-from="4"] { font-size: .78rem; }
   .uses { grid-template-columns: 1fr; gap: .7rem; }
