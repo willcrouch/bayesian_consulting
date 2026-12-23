@@ -88,6 +88,7 @@ Will wants more motion and interactivity on the site, a little at a time. The ai
 Each talk is one page, `talks/<name>/index.html`, listed in the Talks section of the home page. It uses the site's `styles.css`, `script.js`, fonts and header, plus the shared `deck.css` and `deck.js`, and its own CSS or script if it needs one.
 
 - One `<section class="slide">` per slide, in order, each with its own `id`: that is the slide's address. To start a deck, copy the `<head>` and header of an existing one.
+- The first slide, `#about-talk`, says what the talk was and who it was for, for visitors who were not there. The title slide comes second.
 - Content that appears click by click carries `data-from`. The note at the top of `deck.js` explains it, with `data-until` and `data-clicks`. A talk's own script loads before `deck.js`.
 - `deck.css` and `deck.js` serve every talk. After a change to either, step through all of them.
 - The PowerPoint a deck is rebuilt from stays out of the repo (`.gitignore` covers `*.pptx`). The words on the slides are Will's: raise a factual error, do not correct it silently.
