@@ -563,6 +563,7 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   border-top: 1px solid var(--border);
 }
 .talks .eyebrow { margin: 0; }
+.talk-list { display: grid; gap: 28px; }
 .talk-note {
   color: var(--text-2);
   margin: 0;
@@ -657,12 +658,12 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
 }
 
 /* Links inside text. Navigation, buttons and the email pill have their own styles. */
-.about-facts a, .contact-alt a {
+.about-facts a, .contact-alt a, .talk-note a {
   color: var(--accent-deep);
   border-bottom: 1px solid var(--accent-soft);
   transition: border-color .2s var(--ease);
 }
-.about-facts a:hover, .contact-alt a:hover { border-bottom-color: var(--accent-deep); }
+.about-facts a:hover, .contact-alt a:hover, .talk-note a:hover { border-bottom-color: var(--accent-deep); }
 
 /* About chart: a line fitted to data and carried forward. Decoration. The
    styles here are the finished picture, so it shows without the script.

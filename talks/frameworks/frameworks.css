@@ -1,0 +1,272 @@
+/* ===== Frameworks ===== */
+
+/* ===== The force slides: tiles for what was found, a map of where we are ===== */
+.deck .eyebrow { margin-bottom: .7rem; }
+.deck .slide.top:has(.eyebrow) { padding-top: clamp(24px, 8vh, 110px); }
+.force-body {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  gap: 2rem 3.5rem;
+}
+
+.tiles { display: grid; gap: 1.1rem; }
+.tiles-2 { grid-template-columns: repeat(2, 1fr); }
+.tiles-3 { grid-template-columns: repeat(3, 1fr); }
+/* A row of tiles is as tall as the map beside it, with its text in the middle. */
+.tile {
+  display: grid;
+  align-content: center;
+  min-height: 8.6rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.tile h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 1.85rem); line-height: 1.15; }
+.tile-solo h3 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); }
+.tiles-dense .tile { align-content: start; }
+.tile ul { margin-top: .5rem; font-size: 1.08rem; color: var(--text-2); }
+.tile ul ul { margin-top: 0; }
+.worth { margin: .5rem 0 0; font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--accent-deep); }
+.tiles-big .tile { min-height: 10.5rem; padding: 1.4rem 2.2rem; }
+.tiles-big .tile h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+
+.map { width: 100%; align-self: center; overflow: visible; }
+.map path { fill: none; stroke: var(--accent-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.map rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.5; }
+.map text { font-size: 16px; font-weight: 600; text-anchor: middle; fill: var(--text-3); }
+.map .here rect { fill: var(--accent-deep); stroke: var(--accent-deep); }
+.map .here text { fill: #fff; }
+
+.tag {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: .1rem .6rem;
+  border: 1px solid var(--accent-deep);
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent-deep);
+}
+.tag-high { background: var(--accent-deep); color: #fff; }
+
+.tile .tag { font-family: var(--sans); vertical-align: .2em; }
+/* Who holds the power, and what gives it to them: on a line of its own. */
+#suppliers .tile h3 .tag { display: table; margin: .45rem 0 0; }
+#suppliers .tile .tag { white-space: nowrap; }
+.tag-title { margin-left: .8rem; padding: .3rem 1rem; font-family: var(--sans); font-size: 1rem; letter-spacing: 0; vertical-align: .45em; }
+
+/* Two parents and the brands they own. */
+.houses { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.house { padding: 1.4rem 1.8rem 1.8rem; background: var(--accent-mist); border-radius: var(--radius); }
+.house h3 { margin-bottom: 1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.1; color: var(--accent-deep); }
+.house ul { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.house li {
+  display: grid;
+  place-items: center;
+  min-height: 4.1rem;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* ===== Value chain: a wide arrow, its point the margin ===== */
+.chain {
+  display: grid;
+  grid-template-columns: 1fr 9rem;
+  background: var(--accent-deep);
+  clip-path: polygon(0 0, calc(100% - 9rem) 0, 100% 50%, calc(100% - 9rem) 100%, 0 100%);
+}
+.chain-body { padding: 1rem; background: var(--accent-mist); }
+.chain-label { margin: 0 0 .5rem; font-size: .95rem; color: var(--accent-deep); }
+.chain-support { display: grid; gap: 4px; margin-bottom: 1.1rem; }
+.chain-support li { padding: .5rem 1rem; background: var(--surface); text-align: center; font-weight: 500; }
+.chain-primary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.chain-primary li {
+  display: grid;
+  place-items: center;
+  min-height: 5.6rem;
+  padding: .6rem;
+  background: var(--surface);
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.chain-margin { margin: 0; align-self: center; padding-left: 1.4rem; font-weight: 600; font-size: 1.15rem; color: #fff; }
+
+/* ===== 7-S ===== */
+.seven-s { width: 100%; max-width: 36rem; max-height: 72vh; justify-self: center; }
+.seven-s .links line { stroke: var(--accent-soft); stroke-width: 1.4; }
+.seven-s .nodes circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+.seven-s .hub { fill: var(--accent-deep); }
+.seven-s text { font-size: 14.5px; font-weight: 600; text-anchor: middle; fill: var(--text); }
+.seven-s text:nth-last-child(-n+2) { fill: #fff; }
+
+/* ===== Five forces: boxes around the industry, arrows in the gaps ===== */
+.forces {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem 1fr 4.5rem 1fr;
+  grid-template-rows: 1fr 4rem 1fr 4rem 1fr;
+}
+.force {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  padding: .8rem 1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.force-extra { border-style: dashed; }
+.at-substitutes { grid-area: 1 / 3; }
+.at-suppliers { grid-area: 3 / 1; }
+.at-rivalry { grid-area: 3 / 3; background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+.at-buyers { grid-area: 3 / 5; }
+.at-complements { grid-area: 5 / 1; }
+.at-entrants { grid-area: 5 / 3; }
+.at-disruption { grid-area: 5 / 5; }
+a.force { transition: border-color .2s var(--ease), box-shadow .25s var(--ease), transform .2s var(--ease); }
+a.force:hover { border-color: var(--accent-deep); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.force-arrow { width: 2.4rem; place-self: center; overflow: visible; }
+.force-arrow path { fill: none; stroke: var(--accent-deep); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.from-suppliers { grid-area: 3 / 2; }
+.from-buyers { grid-area: 3 / 4; transform: rotate(180deg); }
+.from-substitutes { grid-area: 2 / 3; transform: rotate(90deg); }
+.from-entrants { grid-area: 4 / 3; transform: rotate(-90deg); }
+.from-complements { grid-area: 4 / 2; transform: rotate(-42deg); }
+.from-disruption { grid-area: 4 / 4; transform: rotate(-138deg); }
+
+/* ===== Who pays whom, in the example ===== */
+.flow { width: 100%; align-self: center; }
+.flow rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+.flow text { font-size: 18px; font-weight: 600; text-anchor: middle; fill: var(--text); }
+.flow > path { fill: none; stroke: var(--accent-deep); stroke-width: 2.2; marker-end: url(#tip); }
+#apogee-later .flow > path { marker-end: url(#tip-later); }
+.flow marker path { fill: var(--accent-deep); }
+#apogee .split, #apogee-later .split { grid-template-columns: 1fr 1.25fr; }
+#apogee h2, #apogee-later h2 { margin-bottom: 1.6rem; }
+
+/* ===== ADDING: a row for each letter. Each click opens the next one. ===== */
+.adding { list-style: none; margin: 0; padding: 0; }
+.adding > li {
+  display: grid;
+  grid-template-columns: 2.6rem 1.15fr 1.4fr;
+  gap: .2rem 1.6rem;
+  align-items: center;
+  min-height: 4.1rem;
+  padding: .5rem .9rem;
+  border-top: 1px solid var(--border-strong);
+  transition: background .35s var(--ease);
+}
+.adding > li:last-child { border-bottom: 1px solid var(--border-strong); }
+/* The letters sit in the site's hexagon. */
+.letter, .hexes span {
+  display: grid;
+  place-items: center;
+  background: var(--accent-deep);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  font-family: var(--serif);
+  line-height: 1;
+  color: #fff;
+}
+.letter { width: 2.5rem; height: 2.85rem; font-size: 1.5rem; }
+.statement { max-width: 22ch; font-size: clamp(2.3rem, 5.4vw, 4.4rem) !important; line-height: 1.08; }
+.hexes { display: flex; gap: .7rem; margin: 3rem 0 0; }
+.hexes span { width: 5.2rem; height: 5.95rem; font-size: 2.7rem; }
+.credit { margin: 1.8rem 0 0; color: var(--text-2); }
+.meaning { font-weight: 600; line-height: 1.35; }
+.adding ul { color: var(--text-2); line-height: 1.5; }
+.adding ul li { display: inline; }
+.adding ul li:not(:last-child)::after { content: " · "; color: var(--accent); }
+[data-at="1"] .adding > li:nth-child(1), [data-at="2"] .adding > li:nth-child(2),
+[data-at="3"] .adding > li:nth-child(3), [data-at="4"] .adding > li:nth-child(4),
+[data-at="5"] .adding > li:nth-child(5), [data-at="6"] .adding > li:nth-child(6) { background: var(--accent-wash); }
+
+/* ===== Appendix: the questions to ask of each force ===== */
+.asks-head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 1.6rem; }
+.asks-head h2 { margin: 0; }
+.map-link { flex: none; display: flex; align-items: center; gap: 1rem; font-size: .95rem; font-weight: 600; color: var(--accent-deep); }
+.map-link .map { width: 8.5rem; }
+.map-link .map rect { stroke-width: 3; }
+.map-link .map path { stroke-width: 4; }
+.map-link:hover .map rect { stroke: var(--accent); }
+.asks-lead { margin: -.8rem 0 1.2rem; font-family: var(--serif); font-size: 1.5rem; }
+.asks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; margin: 0; }
+.asks div { position: relative; padding: .85rem 0 .85rem 1.7rem; border-top: 1px solid var(--border-strong); }
+.asks div::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1.22rem;
+  width: .72rem; height: .82rem;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.asks dt { font-weight: 700; font-size: 1.12rem; line-height: 1.4; }
+.asks dd { margin: 0; line-height: 1.45; color: var(--text-2); }
+#all-forces .stack h2, #all-forces h2 { margin-bottom: 1.6rem; }
+#all-forces .force { min-height: 6rem; }
+#all-forces .forces { grid-template-rows: 1fr 3rem 1fr 3rem 1fr; }
+
+/* Five tiles in rows of three: the last one takes the space that is left. */
+.tiles-3 > :nth-child(5):last-child { grid-column: span 2; }
+
+/* A short laptop screen: tighten up so a slide still fits without scrolling. */
+@media (min-width: 881px) and (max-height: 680px) {
+  .deck .slide.top, .deck .slide.top:has(.eyebrow) { padding: 20px 0 14px; }
+  .deck .eyebrow { margin-bottom: .4rem; }
+  .stack h2 { margin-bottom: 1.3rem; }
+  .tile { min-height: 7.4rem; padding-block: .75rem; }
+  .tiles-dense .tile { min-height: 0; }
+  .tiles-big .tile { min-height: 9rem; padding-block: 1rem; }
+  .tiles { gap: .8rem; }
+  .adding > li { min-height: 3.5rem; padding-block: .35rem; }
+  .asks-head { margin-bottom: 1rem; }
+  .asks div { padding-block: .65rem; }
+  .asks div::before { top: 1.02rem; }
+  .chain-primary li { min-height: 4.6rem; }
+}
+
+@media (max-width: 880px) {
+  .force-body { grid-template-columns: 1fr; }
+  .force-body .map { max-width: 22rem; }
+  .asks { grid-template-columns: 1fr; }
+  #apogee .split, #apogee-later .split { grid-template-columns: 1fr; }
+  .adding > li { grid-template-columns: 2.6rem 1fr; }
+  .adding ul { grid-column: 2; font-size: .95rem; }
+}
+@media (max-width: 700px) {
+  /* The arrow turns into a plain stack with the margin along the bottom. */
+  .chain { grid-template-columns: 1fr; clip-path: none; }
+  .chain-primary { grid-template-columns: 1fr; }
+  .chain-primary li { min-height: 0; padding: .5rem 1rem; }
+  .chain-margin { justify-self: center; padding: .7rem; }
+  .forces { grid-template-columns: 1fr 1.5rem 1fr 1.5rem 1fr; grid-template-rows: 1fr 2.2rem 1fr 2.2rem 1fr; }
+  .force { padding: .4rem .2rem; font-size: .72rem; border-radius: var(--radius-sm); }
+  .force-arrow { width: 1.2rem; }
+  #all-forces .force { min-height: 7rem; }
+  /* The map is a guide for a wide screen; here the title says where we are. */
+  .force-body .map { display: none; }
+  .tiles-3, .tiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  #suppliers .tile .tag { margin-left: 0; padding-inline: .45rem; font-size: .74rem; white-space: normal; }
+  .tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tile { min-height: 6.5rem; padding: 1rem; }
+  .tiles-big { grid-template-columns: 1fr; }
+  .tiles-big .tile { min-height: 6.5rem; padding: 1rem 1.4rem; }
+  .worth { font-size: 2rem; }
+  .houses { grid-template-columns: 1fr; gap: 1rem; }
+  .house { padding: 1.1rem; }
+  .house h3 { margin-bottom: .8rem; }
+  .house li { min-height: 3.2rem; font-size: 1rem; }
+  .hexes { gap: .3rem; }
+  .hexes span { width: 3.1rem; height: 3.55rem; font-size: 1.7rem; }
+  .asks-head { flex-direction: column-reverse; align-items: flex-start; gap: .8rem; }
+  .map-link .map { width: 5rem; }
+}
