@@ -1,4 +1,4 @@
-/* ===== CPI and M2 chart =====
+/* ===== Core PCE and M2 chart =====
    Points along the chart to read both values for that month. The values come
    from the two lines themselves: see the note above the chart in index.html. */
 
@@ -12,7 +12,7 @@
 
     const cursor = plot.querySelector('.cursor');
     const m2 = plot.querySelector('.line-m2').points;
-    const cpi = plot.querySelector('.line-cpi').points;
+    const pce = plot.querySelector('.line-pce').points;
     const last = m2.numberOfItems - 1;
     const resting = note.textContent;
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -28,7 +28,7 @@
       const i = Math.round(Math.min(Math.max(share, 0), 1) * last);
       cursor.style.setProperty('--x', `${100 * i / last}%`);
       cursor.hidden = false;
-      note.textContent = `${months[i % 12]} ${1970 + Math.floor(i / 12)}: M2 ${percent(m2, i)}, CPI ${percent(cpi, i)}`;
+      note.textContent = `${months[i % 12]} ${1970 + Math.floor(i / 12)}: M2 ${percent(m2, i)}, Core PCE ${percent(pce, i)}`;
     });
     plot.addEventListener('pointerleave', () => {
       cursor.hidden = true;
