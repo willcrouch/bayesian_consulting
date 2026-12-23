@@ -61,8 +61,7 @@
 .key-rule::before { background: repeating-linear-gradient(90deg, var(--text-3) 0 5px, transparent 5px 9px); }
 .key-gap::before { background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px); }
 .key-next::before { background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 11px); }
-.key-held::before, .key-prior::before, .key-post::before { height: .95rem; border-radius: 3px; background: var(--accent-mist); }
-.key-prior::before { background: var(--border-strong); }
+.key-held::before, .key-post::before { height: .95rem; border-radius: 3px; background: var(--accent-mist); }
 .key-post::before { background: var(--accent); }
 .key-dot::before, .key-promo::before, .key-month::before, .key-sale::before { width: .6rem; height: .6rem; border-radius: 50%; }
 .key-dot::before { background: var(--text-3); }
@@ -318,24 +317,68 @@
 .says .rule { color: var(--text-2); }
 
 /* ===== Kalman filter, week by week =====
-   Every curve is the same drawing on its side, moved and scaled. --x is its
-   week, --m its middle, --s its spread, and --w how far it reaches. */
-.layer .bell { stroke-width: 1.75; transform: translate(calc(var(--x) * 1px), calc(var(--m) * 1px)) scale(var(--w), var(--s)); }
-.layer .bell-guess { fill: var(--border-strong); fill-opacity: .5; stroke: var(--text-3); }
-.layer .bell-mix { fill: var(--accent); fill-opacity: .45; stroke: var(--accent-deep); stroke-width: 2.25; }
+   One curve and one animation, 1.3 s to a week. --x0 to --x6 are where its
+   middle sits at the start and after each week, --s its spread, --h its
+   height, all in the units of the drawing. --i is the week. */
+.plot-bell { margin-left: 0; }
+.plot-bell + .axis-name { text-align: center; }
+.filter { position: absolute; inset: 0; }
+.clip { overflow: hidden; }  /* the wide start stops at the edge of the chart */
+.layer .bell { fill: var(--accent); fill-opacity: .4; stroke: var(--accent-deep); stroke-width: 2.5; transform: translate(calc(var(--x6) * 1px), 400px) scale(var(--s6), var(--h6)); }
+.sale { opacity: .4; }
+.sale:nth-last-child(2) { opacity: 1; }
+/* The label's box ends at the top of the curve and moves with it. It sits up
+   and to the left, so it never makes the page wider or longer. */
+.peak { position: absolute; right: 100%; bottom: 100%; width: 100%; height: 100%; transform: translate(calc(var(--x6) * .1%), calc(100% - var(--h6) * .25%)); }
+.peak b { position: absolute; right: 0; bottom: 0; transform: translate(50%, -.5rem); opacity: 0; text-align: center; white-space: nowrap; font-family: var(--serif); font-size: 2.2rem; font-weight: 400; line-height: 1; color: var(--accent-deep); }
+.peak b:last-child { opacity: 1; }
+.peak small { display: block; margin-bottom: .2rem; font-family: var(--sans); font-size: .9rem; font-weight: 600; color: var(--text-2); }
+@media screen {
+  [data-at="0"] .bell { transform: translate(calc(var(--x0) * 1px), 400px) scale(var(--s0), var(--h0)); }
+  [data-at="0"] .peak { transform: translate(calc(var(--x0) * .1%), calc(100% - var(--h0) * .25%)); }
+  [data-at="0"] .peak b:first-child { opacity: 1; }
+  [data-at="0"] .peak b:last-child { opacity: 0; }
+}
 .weeks { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .weeks th, .weeks td { padding: .3rem 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; line-height: 1.3; }
 .weeks th:first-child { text-align: left; }
 .weeks thead th { border-top: 0; font-size: .85rem; color: var(--text-3); }
 .weeks td:nth-child(3) { font-weight: 700; color: var(--accent-deep); }
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* What sold lands first, then last week's curve moves to its new place. */
-  .deck-on .current .dot-in:not(.waiting) { animation: appear .3s var(--ease) .25s backwards; }
-  .deck-on .current .bell-in:not(.waiting) { animation: appear .2s var(--ease) .65s backwards; }
-  .deck-on .current .bell-in:not(.waiting) .bell { animation: settle 1s var(--ease) .75s backwards; }
+  /* Each week what sold lands first, then the curve moves to its new place. */
+  .deck-on .current[data-at="1"] .bell { animation: learn 7.8s var(--ease) both; }
+  .deck-on .current[data-at="1"] .peak { animation: learn-label 7.8s var(--ease) both; }
+  .deck-on .current .sale:not(.waiting) { animation: land 1.3s var(--ease) calc((var(--i) - 1) * 1.3s) backwards; }
+  .deck-on .current[data-at="1"] .peak b { animation: hold 1.3s calc((var(--i) - .45) * 1.3s); }
+  .deck-on .current[data-at="1"] .peak b:last-child { animation: appear .1s calc((var(--i) - .45) * 1.3s) backwards; }
+  .deck-on .current .weeks tr:not(.waiting) > * { animation: appear .3s var(--ease) calc((var(--i, 0) - .9) * 1.3s) backwards; }
+  .deck-on .current .weeks tr:not(.waiting) > :nth-child(n+3) { animation-delay: calc((var(--i, 0) - .5) * 1.3s); }
+  .deck-on .current .weeks + .said:not(.waiting) { animation: appear .6s var(--ease) 7.8s backwards; }
 }
 @keyframes appear { from { opacity: 0; } }
-@keyframes settle { from { transform: translate(calc(var(--x) * 1px), calc(var(--m0) * 1px)) scale(var(--w0), var(--s0)); } }
+@keyframes hold { from, to { opacity: 1; } }
+@keyframes land {
+  0% { opacity: 0; transform: translateY(-22%); }
+  20%, 90% { opacity: 1; transform: none; }
+}
+@keyframes learn {
+  0%, 4.17% { transform: translate(calc(var(--x0) * 1px), 400px) scale(var(--s0), var(--h0)); }
+  14.17%, 20.83% { transform: translate(calc(var(--x1) * 1px), 400px) scale(var(--s1), var(--h1)); }
+  30.83%, 37.50% { transform: translate(calc(var(--x2) * 1px), 400px) scale(var(--s2), var(--h2)); }
+  47.50%, 54.17% { transform: translate(calc(var(--x3) * 1px), 400px) scale(var(--s3), var(--h3)); }
+  64.17%, 70.83% { transform: translate(calc(var(--x4) * 1px), 400px) scale(var(--s4), var(--h4)); }
+  80.83%, 87.50% { transform: translate(calc(var(--x5) * 1px), 400px) scale(var(--s5), var(--h5)); }
+  97.50%, 100% { transform: translate(calc(var(--x6) * 1px), 400px) scale(var(--s6), var(--h6)); }
+}
+@keyframes learn-label {
+  0%, 4.17% { transform: translate(calc(var(--x0) * .1%), calc(100% - var(--h0) * .25%)); }
+  14.17%, 20.83% { transform: translate(calc(var(--x1) * .1%), calc(100% - var(--h1) * .25%)); }
+  30.83%, 37.50% { transform: translate(calc(var(--x2) * .1%), calc(100% - var(--h2) * .25%)); }
+  47.50%, 54.17% { transform: translate(calc(var(--x3) * .1%), calc(100% - var(--h3) * .25%)); }
+  64.17%, 70.83% { transform: translate(calc(var(--x4) * .1%), calc(100% - var(--h4) * .25%)); }
+  80.83%, 87.50% { transform: translate(calc(var(--x5) * .1%), calc(100% - var(--h5) * .25%)); }
+  97.50%, 100% { transform: translate(calc(var(--x6) * .1%), calc(100% - var(--h6) * .25%)); }
+}
 
 /* ===== Ensembles ===== */
 .plot-strip { margin: 1.9rem 0 2.1rem 7.5rem; height: clamp(170px, calc(70vh - 215px), 520px); }
@@ -415,6 +458,7 @@
 }
 @media (max-width: 520px) {
   .plot { margin-left: 2.6rem; }
+  .plot-bell { margin-left: 0; }
   .plot-strip { margin-left: 6.4rem; }
   .plot-strip .y-label { font-size: .92rem; }
   .x-minor { display: none; }
@@ -439,6 +483,7 @@
   /* These boxes start above their page, and a box split between two pages
      measures its percentages wrongly. On paper they start on the page. */
   .bar-top { top: 0; }
+  .peak { inset: calc(100% - var(--h6) * .25%) auto auto calc(var(--x6) * .1%); width: 0; height: 0; transform: none; }
   .bar-top b { bottom: calc(100% + .35rem); }
   .bar-top .hop { bottom: calc(100% + 1.75rem); }
 }

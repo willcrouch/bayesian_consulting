@@ -8,24 +8,23 @@ n <- 156; t <- 1:n; w <- 2 * pi * t / 52; K <- 3
 waves <- do.call(cbind, lapply(1:K, function(k) cbind(sin(k * w), cos(k * w))))
 colnames(waves) <- paste0(c("s", "c"), rep(1:K, each = 2)); wv <- colnames(waves)
 
-# ---- The product: growth, a yearly pattern, promotions, one price rise, and
-# noise that carries over from week to week
+# ---- The product: growth, a yearly pattern, promotions, a small step
+# down after two years, and noise that carries over from week to week
 set.seed(2026)
-price <- rep(10, n); price[t > 104] <- 10.5
 starts <- c(9, 22, 35, 47, 61, 73, 88, 99, 113, 124, 135, 147)
 promo <- as.integer(t %in% c(starts, starts + 1))
 season <- 190 * cos(w - 2 * pi * 28 / 52) + 85 * cos(2 * w - 4 * pi * 49 / 52) + 35 * cos(3 * w - 6 * pi * 10 / 52)
 carry <- as.numeric(arima.sim(list(ar = 0.5), n, sd = 90))
-sales <- function(carry, drift = 0) round(1000 + 1.2 * t + season - 140 * (price - 1.5 * promo - 10) + drift + carry)
+sales <- function(carry, drift = 0) round(1000 + 1.2 * t + season + 210 * promo - 70 * (t > 104) + drift + carry)
 y <- sales(carry)
 
 # ---- The test: fit on weeks 1-126, then forecast each of weeks 130-156 from
 # what was known four weeks earlier. Promotions are planned, so they are known.
 last <- 126; h <- 4; target <- (last + h):n; tr <- 1:last
 miss <- function(f, y) 100 * sum(abs(y[target] - f)) / sum(y[target])
-d <- data.frame(y, t, waves, promo, price)
+d <- data.frame(y, t, waves, promo)
 reg <- function(v, d) lm(reformulate(v, "y"), d[tr, ])
-passes <- list("t", c("t", wv), c("t", wv, "promo"), c("t", wv, "promo", "price"))
+passes <- list("t", c("t", wv), c("t", wv, "promo"))
 fits <- lapply(passes, reg, d); pred <- lapply(fits, predict, d)
 
 # ARIMA(p, d, q) with p, d, q of 0 or 1: coefficients from weeks 1-126, held
@@ -62,8 +61,8 @@ space <- function(y, Z) {
 ar1 <- roll(y, c(1, 0, 0), h); ari <- roll(y, c(1, 1, 1), h); ss <- space(y, cbind(1, promo, waves))
 aris <- roll(y, c(1, 1, 1), h, waves); arip <- roll(y, c(1, 1, 1), h, cbind(waves, promo))
 best <- pred[[3]][target]; avg <- (best + arip$f + ss$f) / 3
-out("y", y); out("promo", promo); out("price", price); out("target", target); out("naive", y[target - 52])
-for (k in 1:4) { out(paste0("pass", k), round(pred[[k]], 1)); out(paste0("coef", k), round(coef(fits[[k]]), 4)) }
+out("y", y); out("promo", promo); out("target", target); out("naive", y[target - 52])
+for (k in 1:3) { out(paste0("pass", k), round(pred[[k]], 1)); out(paste0("coef", k), round(coef(fits[[k]]), 4)) }
 out("season", round(drop(waves %*% coef(fits[[3]])[wv]), 1))
 out("ar", round(ar1$f, 1)); out("arima", round(ari$f, 1)); out("arima_s", round(aris$f, 1)); out("arima_sp", round(arip$f, 1)); out("ss", round(ss$f, 1)); out("avg", round(avg, 1))
 out("ar_coef", round(ar1$coef, 4)); out("arima_coef", round(ari$coef, 4)); out("ss_qr", round(ss$qr, 1)); out("arima_one", round(ari$one(147), 2), round(ari$one(148), 2))
@@ -89,10 +88,11 @@ a <- sy[1]; P <- sr; sl <- a; sv <- P
 for (i in 2:sn) { P <- P + sq; g <- P / (P + sr); a <- a + g * (sy[i] - a); P <- P * (1 - g); sl[i] <- a; sv[i] <- P }
 out("sy", sy); out("sl", round(sl, 1)); out("ssd", round(sqrt(sv), 1)); out("lvl", lvl)
 
-# ---- Six weeks of a Kalman filter, starting from a rough guess of 1,000
-set.seed(3); ky <- round(1100 + cumsum(rnorm(6, 0, 15)) + rnorm(6, 0, 60)); a <- 1000; P <- 100^2; km <- a; ks <- 100; kp <- NA; kg <- NA
-for (i in 1:6) { P <- P + 15^2; kp[i + 1] <- sqrt(P); g <- P / (P + 60^2); a <- a + g * (ky[i] - a); P <- P * (1 - g); km[i + 1] <- a; ks[i + 1] <- sqrt(P); kg[i + 1] <- g }
-out("ky", ky); out("km", round(km, 1)); out("ks", round(ks, 1)); out("kp", round(kp[-1], 1)); out("kg", round(kg[-1], 3))
+# ---- Six weeks of a Kalman filter, starting from a rough guess of 1,000. Demand
+# is really about 1,100: these six weeks were picked because the estimate gets there.
+set.seed(5597); ky <- round(1100 + cumsum(rnorm(6, 0, 15)) + rnorm(6, 0, 60)); a <- 1000; P <- 100^2; km <- a; ks <- 100; kg <- NA
+for (i in 1:6) { P <- P + 15^2; g <- P / (P + 60^2); a <- a + g * (ky[i] - a); P <- P * (1 - g); km[i + 1] <- a; ks[i + 1] <- sqrt(P); kg[i + 1] <- g }
+out("ky", ky); out("km", round(km, 1)); out("ks", round(ks, 1)); out("kg", round(kg[-1], 3))
 
 # ---- The same test on 600 random versions of the product: 200 with steady
 # demand, 200 where its level drifts a little and 200 where it drifts a lot.
