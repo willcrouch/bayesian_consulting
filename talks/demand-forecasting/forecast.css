@@ -139,32 +139,20 @@
 .is-now .rung-bar { background: var(--accent-deep); }
 .is-now.is-rule .rung-bar { background: var(--text-3); }
 
-.ladder-big { max-width: 62rem; margin-bottom: .9rem; }
+.ladder-big { max-width: 74rem; margin-bottom: .9rem; }
 .ladder-big .rung {
-  grid-template-columns: 16rem 4.2rem 1fr;
+  grid-template-columns: 17rem 4.4rem 1fr;
   gap: 0 1rem;
   align-items: center;
-  padding: clamp(.22rem, .7vh, .55rem) 0;
-  font-size: 1.12rem;
+  padding: clamp(.45rem, 1.3vh, .9rem) 0;
+  font-size: 1.2rem;
 }
-.ladder-big .rung-bar { grid-column: 3; grid-row: 1; height: 1.3rem; }
+.ladder-big .rung-bar { grid-column: 3; grid-row: 1; height: 1.9rem; }
 .ladder-big .rung-value { grid-column: 2; grid-row: 1; text-align: right; }
-/* The rule to beat runs down through every bar. */
-.ladder-big .rung::after {
-  content: "";
-  grid-column: 3;
-  grid-row: 1;
-  align-self: stretch;
-  margin: calc(-1 * clamp(.22rem, .7vh, .55rem)) 0;
-  border-right: 2px dashed var(--text-3);
-  transform: translateX(calc(var(--rule) - 100%));
-}
-.ladder-big .is-rule::after { visibility: hidden; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .deck-on .current .ladder:not(.ladder-big) .is-now:not(.waiting) .rung-bar,
   .deck-on .current .rung[data-from]:not(.waiting) .rung-bar,
-  .deck-on .current .long .rung-bar,
-  .deck-on .current .ladder-big .rung-bar { animation: grow-across .8s var(--ease) .15s backwards; }
+  .deck-on .current .ladder-big .rung:not(.waiting) .rung-bar { animation: grow-across .8s var(--ease) .15s backwards; }
 }
 @keyframes grow-across { from { transform: scaleX(0); } }
 
@@ -198,7 +186,6 @@
 .reads li { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--border-strong); font-size: 1.1rem; line-height: 1.3; }
 .reads li:last-child { border-bottom: 1px solid var(--border-strong); }
 .reads b { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; line-height: 1; color: var(--accent-deep); }
-.side .sum + .small { margin-top: .9rem; }
 .side .sum { font-size: clamp(1.5rem, 2.3vw, 1.9rem); }
 
 .terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 1.8rem; }
@@ -210,6 +197,8 @@
 .worked .sum { margin: .35rem 0 .5rem; }
 .worked-note { color: var(--text-2); }
 .worked-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 2rem; margin-top: 1.1rem; padding: .7rem 1.5rem; }
+.tagged { display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.tagged small { display: block; margin-top: .15rem; font-family: var(--sans); font-size: .85rem; font-weight: 700; line-height: 1; color: var(--accent-deep); }
 .worked-row .sum { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 
 /* ===== What carries over: each week hands part of its gap to the next =====
@@ -334,7 +323,7 @@
 .layer .bell { stroke-width: 1.75; transform: translate(calc(var(--x) * 1px), calc(var(--m) * 1px)) scale(var(--w), var(--s)); }
 .layer .bell-guess { fill: var(--border-strong); fill-opacity: .5; stroke: var(--text-3); }
 .layer .bell-mix { fill: var(--accent); fill-opacity: .45; stroke: var(--accent-deep); stroke-width: 2.25; }
-.weeks, .long { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.weeks { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .weeks th, .weeks td { padding: .3rem 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; line-height: 1.3; }
 .weeks th:first-child { text-align: left; }
 .weeks thead th { border-top: 0; font-size: .85rem; color: var(--text-3); }
@@ -356,16 +345,21 @@
 .sold { position: absolute; left: var(--x); bottom: calc(100% + .45rem); transform: translateX(-50%); font-weight: 700; line-height: 1; white-space: nowrap; }
 .layer .reach { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 4; }
 .tag-strong { font-size: 1.3rem; transform: translate(calc(-100% - 1rem), -50%); }
-.long th, .long td { padding: clamp(.45rem, 1.2vh, .9rem) 0; border-top: 1px solid var(--border-strong); text-align: left; font-size: 1.12rem; font-weight: 400; line-height: 1.3; }
-.long thead th { padding-top: 0; border-top: 0; font-size: .9rem; color: var(--text-3); }
-.long td:nth-child(2) { width: 4.4rem; }
-.long .long-bar { width: 36%; }
-.long .rung-bar { height: 1.1rem; }
-.long th:last-child, .long td:last-child { text-align: right; }
-.long .is-now th, .long .is-now td { font-weight: 700; }
-.long + .said { margin-top: 1rem; }
-.big-fact .fact { margin: .3rem 0 .6rem; font-family: var(--serif); font-size: clamp(3.4rem, 7vw, 5.6rem); line-height: 1; color: var(--accent-deep); }
-.big-fact .source { margin-top: 1.1rem; font-size: .92rem; line-height: 1.45; color: var(--text-3); }
+/* M4: seventeen methods, twelve of them combinations */
+.contest { margin: 0; }
+.contest div { padding: clamp(.6rem, 1.6vh, 1rem) 0; border-top: 1px solid var(--border-strong); }
+.contest div:last-child { border-bottom: 1px solid var(--border-strong); }
+.contest dt { font-weight: 700; color: var(--accent-deep); }
+.contest dd { margin: .15rem 0 0; font-size: 1.12rem; line-height: 1.45; color: var(--text-2); }
+.seventeen { display: block; width: 100%; max-height: 32vh; }
+.seventeen-all polygon { fill: var(--border); }
+.seventeen-mix polygon { fill: var(--accent); }
+.side .seventeen + .lead { margin-top: 1rem; font-size: 1.35rem; color: var(--text); }
+.contest-next { margin-top: 1.4rem; }
+.source { margin: .8rem 0 0; font-size: .92rem; line-height: 1.45; color: var(--text-3); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .deck-on .current .seventeen-mix:not(.waiting) polygon { animation: appear .3s var(--ease) calc(var(--i) * 80ms) backwards; }
+}
 .source a { color: var(--accent-deep); border-bottom: 1px solid var(--accent-soft); }
 
 /* ===== Putting it into play ===== */
@@ -406,7 +400,11 @@
 @media (min-width: 881px) and (max-height: 680px) {
   .toc { margin-top: .8rem; }
   .toc a { padding: .22rem 0; }
-  .side .rung { gap: .18rem 1rem; padding-bottom: .36rem; }
+  .side .rung { gap: .12rem 1rem; padding-bottom: .24rem; }
+  .contest div { padding: .45rem 0; }
+  .contest dd { font-size: 1.05rem; line-height: 1.35; }
+  .contest-next { margin-top: .9rem; }
+  .contest-next + .source { margin-top: .4rem; }
   .side .rung-bar { height: .42rem; }
 }
 @media (max-width: 880px) {
@@ -423,9 +421,8 @@
   .ring-text { font-size: 34px; }
   .ladder-big .rung { grid-template-columns: 1fr auto; gap: .3rem 1rem; font-size: 1rem; }
   .ladder-big .rung-name { grid-column: 1; grid-row: 1; }
-  .ladder-big .rung-bar, .ladder-big .rung::after { grid-column: 1 / -1; grid-row: 2; }
+  .ladder-big .rung-bar { grid-column: 1 / -1; grid-row: 2; }
   .ladder-big .rung-bar { height: .8rem; }
-  .ladder-big .rung::after { margin: 0; }
   .which div { grid-template-columns: 1fr; }
   .columns { gap: .8rem; }
   .idea { height: 72px; }
@@ -433,7 +430,6 @@
   .tag { font-size: .88rem; }
   .tag-strong { font-size: 1.1rem; }
   .bar-top b, .bar-name { font-size: .85rem; }
-  .long .long-bar { width: 22%; }
 }
 
 @media print {

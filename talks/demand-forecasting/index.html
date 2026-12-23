@@ -41,8 +41,8 @@
   </header>
 
   <main id="main">
-    <!-- Every number on these slides is randomly generated, except the M4 result
-         on #long-run. example-data.R makes the data, fits every model and prints
+    <!-- Every number on these slides is randomly generated, except the M4 and M5
+         results on #m4. example-data.R makes the data, fits every model and prints
          the numbers used here. Each model is fitted on weeks 1 to 126, then
          forecasts weeks 130 to 156 from what was known four weeks before each
          one. Average miss = total absolute miss / total sales. -->
@@ -52,7 +52,7 @@
         <p class="about-lead">Demand Forecasting: <em>your first model</em></p>
         <dl class="about-notes">
           <div><dt>Audience</dt><dd>Companies putting their first statistical forecast into play</dd></div>
-          <div><dt>What it covers</dt><dd>Regression, seasonality, ARIMA, state space models and ensembles, each as a short walkthrough on the same example</dd></div>
+          <div><dt>What it covers</dt><dd>Regression, seasonality, ARIMA, state space models and ensembles, each as a short walkthrough</dd></div>
         </dl>
       </div>
     </section>
@@ -76,9 +76,9 @@
           <li><a href="#seasonality"><span>Seasonality</span><span class="toc-num"><span class="visually-hidden">, slide </span>11</span></a></li>
           <li><a href="#multivariate"><span>Multivariate Regression</span><span class="toc-num"><span class="visually-hidden">, slide </span>15</span></a></li>
           <li><a href="#arima"><span>ARIMA</span><span class="toc-num"><span class="visually-hidden">, slide </span>18</span></a></li>
-          <li><a href="#state-space"><span>State Space and Kalman Filtering</span><span class="toc-num"><span class="visually-hidden">, slide </span>25</span></a></li>
-          <li><a href="#ensembles"><span>Ensembles</span><span class="toc-num"><span class="visually-hidden">, slide </span>31</span></a></li>
-          <li><a href="#into-play"><span>Putting It into Play</span><span class="toc-num"><span class="visually-hidden">, slide </span>35</span></a></li>
+          <li><a href="#state-space"><span>State Space and Kalman Filtering</span><span class="toc-num"><span class="visually-hidden">, slide </span>26</span></a></li>
+          <li><a href="#ensembles"><span>Ensembles</span><span class="toc-num"><span class="visually-hidden">, slide </span>32</span></a></li>
+          <li><a href="#into-play"><span>Putting It into Play</span><span class="toc-num"><span class="visually-hidden">, slide </span>36</span></a></li>
         </ol>
       </div>
     </section>
@@ -92,8 +92,16 @@
               <li>Each input has a weight you can read, question and correct</li>
             </ul>
           </li>
-          <li data-from="2">It can be worked through in Excel, for proof</li>
-          <li data-from="3">It is the building block for other models and concepts</li>
+          <li data-from="2">It can be worked through in Excel, for proof
+            <ul>
+              <li>The whole model is one formula, so anyone can check a forecast by hand</li>
+            </ul>
+          </li>
+          <li data-from="3">It is the building block for other models and concepts
+            <ul>
+              <li>Seasonality, ARIMA and state space each add one idea to it</li>
+            </ul>
+          </li>
         </ul>
       </div>
     </section>
@@ -267,7 +275,6 @@
             <li data-from="2"><b>× 13</b><span>Next January is month 13</span></li>
           </ol>
           <p class="sum" data-from="2">776 + 13 × 19.8 = <b>1,033</b></p>
-          <p class="small" data-from="3">In Excel, INTERCEPT(units, months) gives the 776 and SLOPE(units, months) gives the 19.8</p>
         </div>
         </div>
       </div>
@@ -633,23 +640,23 @@
         <p class="eyebrow">ARIMA</p>
         <h2>All three together: <em>ARIMA</em></h2>
         <div class="cols three">
-          <div class="col"><span class="hex-tag">I</span><h3>Integrated</h3><p>Start from last week’s sales</p><svg class="idea" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><polyline class="was" points="0.0,5.3 6.9,12.1 13.8,7.5 20.7,7.2 27.6,16.8 34.5,15.1 41.4,18.6 48.3,11.6 55.2,15.2 62.1,14.9 69.0,6.9 75.9,9.5 82.8,19.6 89.7,25.5 96.6,23.9 103.4,21.9 110.3,24.0 117.2,26.1 124.1,36.6 131.0,32.5 137.9,40.0 144.8,24.6 151.7,30.1 158.6,24.8 165.5,4.3 172.4,4.0 179.3,9.3 186.2,17.7 193.1,12.7 200.0,18.2"/><polyline points="6.9,75.9 13.8,66.0 20.7,69.8 27.6,78.4 34.5,68.4 41.4,73.1 48.3,63.9 55.2,73.2 62.1,69.8 69.0,63.0 75.9,72.2 82.8,78.9 89.7,75.2 96.6,68.6 103.4,68.3 110.3,71.8 117.2,71.9 124.1,79.2 131.0,66.4 137.9,76.6 144.8,56.5 151.7,74.8 158.6,65.4 165.5,52.0 172.4,69.8 179.3,74.7 186.2,77.3 193.1,65.7 200.0,74.8"/></svg></div>
-          <div class="col" data-from="1"><span class="hex-tag">AR</span><h3>Autoregressive</h3><p>Carry over part of last week’s change</p><svg class="idea" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><rect class="first" x="0" y="0.0" width="28" height="90.0"/><rect x="34" y="27.0" width="28" height="63.0"/><rect x="68" y="45.9" width="28" height="44.1"/><rect x="102" y="59.1" width="28" height="30.9"/><rect x="136" y="68.4" width="28" height="21.6"/><rect x="170" y="74.9" width="28" height="15.1"/></svg></div>
+          <div class="col"><span class="hex-tag">AR</span><h3>Autoregressive</h3><p>Carry over part of last week’s change</p><svg class="idea" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><rect class="first" x="0" y="0.0" width="28" height="90.0"/><rect x="34" y="27.0" width="28" height="63.0"/><rect x="68" y="45.9" width="28" height="44.1"/><rect x="102" y="59.1" width="28" height="30.9"/><rect x="136" y="68.4" width="28" height="21.6"/><rect x="170" y="74.9" width="28" height="15.1"/></svg></div>
+          <div class="col" data-from="1"><span class="hex-tag">I</span><h3>Integrated</h3><p>Add the change to last week’s sales</p><svg class="idea" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><polyline class="was" points="0.0,5.3 6.9,12.1 13.8,7.5 20.7,7.2 27.6,16.8 34.5,15.1 41.4,18.6 48.3,11.6 55.2,15.2 62.1,14.9 69.0,6.9 75.9,9.5 82.8,19.6 89.7,25.5 96.6,23.9 103.4,21.9 110.3,24.0 117.2,26.1 124.1,36.6 131.0,32.5 137.9,40.0 144.8,24.6 151.7,30.1 158.6,24.8 165.5,4.3 172.4,4.0 179.3,9.3 186.2,17.7 193.1,12.7 200.0,18.2"/><polyline points="6.9,75.9 13.8,66.0 20.7,69.8 27.6,78.4 34.5,68.4 41.4,73.1 48.3,63.9 55.2,73.2 62.1,69.8 69.0,63.0 75.9,72.2 82.8,78.9 89.7,75.2 96.6,68.6 103.4,68.3 110.3,71.8 117.2,71.9 124.1,79.2 131.0,66.4 137.9,76.6 144.8,56.5 151.7,74.8 158.6,65.4 165.5,52.0 172.4,69.8 179.3,74.7 186.2,77.3 193.1,65.7 200.0,74.8"/></svg></div>
           <div class="col" data-from="2"><span class="hex-tag">MA</span><h3>Moving average</h3><p>Take back part of last week’s miss</p><svg class="idea" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path class="gap" d="M50 70V18M130 44V70H100"/><path d="M4 70H96M104 44H196"/><path class="hit" d="M50 18h0"/></svg></div>
         </div>
         <div class="worked worked-row" data-from="3">
           <p>Week 147 sold 1,322: up 79, and 102 over its forecast</p>
-          <p class="sum">1,322 + 0.25 × 79 − 0.52 × 102 = <b>1,289</b></p>
+          <p class="sum"><span class="tagged">0.25 × 79<small>AR</small></span> + <span class="tagged">1,322<small>I</small></span> − <span class="tagged">0.52 × 102<small>MA</small></span> = <b>1,289</b></p>
           <p class="worked-note">Week 148 sold 1,265</p>
         </div>
       </div>
       <p class="container data-note">Randomly Generated Data</p>
     </section>
 
-    <section id="arima-test" class="slide top" aria-label="More complex isn’t always better">
+    <section id="arima-test" class="slide top" aria-label="ARIMA without a season">
       <div class="container slide-inner stack">
         <p class="eyebrow">ARIMA</p>
-        <h2>More complex <em>isn’t always better</em></h2>
+        <h2>ARIMA <em>without a season</em></h2>
         <div class="fit-row">
         <div class="chart">
           <p class="chart-head">
@@ -681,7 +688,50 @@
             <li class="rung"><span class="rung-name">Autoregression</span><span class="rung-value">11.0%</span><span class="rung-bar" style="--w:0.847"></span></li>
             <li class="rung is-now"><span class="rung-name">ARIMA</span><span class="rung-value">12.2%</span><span class="rung-bar" style="--w:0.938"></span></li>
           </ol>
-          <p class="said">All three ideas together, and the worst score so far. It chases recent swings, and nobody has told it about summer either.</p>
+          <p class="said">The worst score so far, for a simple reason: it only sees recent sales, so it chases every swing. Nobody has told it about summer or promotions.</p>
+        </div>
+        </div>
+      </div>
+      <p class="container data-note">Randomly Generated Data</p>
+    </section>
+
+    <section id="arima-season" class="slide top" aria-label="ARIMA plus seasonality">
+      <div class="container slide-inner stack">
+        <p class="eyebrow">ARIMA</p>
+        <h2>ARIMA <em>plus seasonality</em></h2>
+        <div class="fit-row">
+        <div class="chart">
+          <p class="chart-head">
+            <span class="key key-actual">Actual sales</span>
+            <span class="key key-model">ARIMA</span>
+            <span class="key key-held">Forecast four weeks ahead</span>
+          </p>
+          <div class="plot" role="img" aria-label="Line chart of year three. ARIMA alone chases recent swings four weeks late. With the season added it follows the summer peak and the winter dip. With promotions added it also steps up in the promotion weeks.">
+            <svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><g class="grid"><line x1="0" y1="400.0" x2="1000" y2="400.0"/><line x1="0" y1="300.0" x2="1000" y2="300.0"/><line x1="0" y1="200.0" x2="1000" y2="200.0"/><line x1="0" y1="100.0" x2="1000" y2="100.0"/><line x1="0" y1="0.0" x2="1000" y2="0.0"/></g><polyline class="actual" points="0,331 19.6,330.3 39.2,333.7 58.8,292 78.4,236.7 98,308 117.6,252 137.3,214.3 156.9,179 176.5,173 196.1,315 215.7,281 235.3,289.7 254.9,278 274.5,245 294.1,208.3 313.7,216 333.3,132.7 352.9,145.3 372.5,99 392.2,85 411.8,159 431.4,186.7 451,150 470.6,117.3 490.2,119 509.8,123 529.4,135.7 549,127 568.6,193.3 588.2,90 607.8,142.3 627.5,207.3 647.1,196.7 666.7,211.3 686.3,275 705.9,260.3 725.5,243.3 745.1,214 764.7,212 784.3,207 803.9,185.7 823.5,159.3 843.1,178.3 862.7,240.7 882.4,228.7 902,193.7 921.6,248.3 941.2,280.7 960.8,252 980.4,277.3 1000,288.3"/></svg>
+            <span class="held" style="--x:48.04%"></span>
+            <div class="wipe" data-until="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><polyline class="model" points="490.2,141.6 509.8,168 529.4,153.2 549,130.5 568.6,125.2 588.2,124.8 607.8,132.1 627.5,128.2 647.1,170.7 666.7,114.6 686.3,136.6 705.9,181.6 725.5,187.1 745.1,201.3 764.7,247.5 784.3,251.3 803.9,244.6 823.5,225 843.1,218.4 862.7,212 882.4,195.8 902,173.8 921.6,179.1 941.2,219.2 960.8,221.8 980.4,202.4 1000,233.7"/></svg></div>
+            <div class="wipe" data-from="1" data-until="2"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><polyline class="model" points="490.2,112.9 509.8,124.3 529.4,135.7 549,148.5 568.6,164.1 588.2,179.9 607.8,195.3 627.5,207.3 647.1,221.1 666.7,221.3 686.3,225.2 705.9,228.6 725.5,226.2 745.1,223.4 764.7,224.3 784.3,222.3 803.9,221.2 823.5,221 843.1,224.5 862.7,230.6 882.4,238 902,246.2 921.6,257.9 941.2,273.3 960.8,284.6 980.4,291.6 1000,300.9"/></svg></div>
+            <div class="wipe" data-from="2"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><polyline class="model" points="490.2,122.9 509.8,133.3 529.4,143.6 549,155 568.6,169.2 588.2,126.4 607.8,141.2 627.5,210.4 647.1,224.6 666.7,229.8 686.3,236.8 705.9,239.3 725.5,238 745.1,236 764.7,237.7 784.3,236.3 803.9,235 823.5,176.3 843.1,178.2 862.7,240 882.4,245.1 902,255.2 921.6,267 941.2,278.8 960.8,288.6 980.4,294.2 1000,302.8"/></svg></div>
+            <span class="y-label" style="--y:100.00%">600</span>
+            <span class="y-label" style="--y:75.00%">900</span>
+            <span class="y-label" style="--y:50.00%">1,200</span>
+            <span class="y-label" style="--y:25.00%">1,500</span>
+            <span class="y-label" style="--y:0.00%">1,800</span>
+            <span class="x-label" style="--x:0.00%">Week 105</span>
+            <span class="x-label" style="--x:49.02%">130</span>
+            <span class="x-label" style="--x:100.00%">156</span>
+          </div>
+        </div>
+        <div class="side">
+          <h3 class="side-head">Average miss</h3>
+          <ol class="ladder">
+            <li class="rung is-rule"><span class="rung-name">Same week last year</span><span class="rung-value">10.1%</span><span class="rung-bar" style="--w:0.779"></span></li>
+            <li class="rung"><span class="rung-name">ARIMA</span><span class="rung-value">12.2%</span><span class="rung-bar" style="--w:0.938"></span></li>
+            <li class="rung" data-from="1"><span class="rung-name">+ Season</span><span class="rung-value">6.2%</span><span class="rung-bar" style="--w:0.476"></span></li>
+            <li class="rung is-now" data-from="2"><span class="rung-name">+ Promotions</span><span class="rung-value">5.0%</span><span class="rung-bar" style="--w:0.385"></span></li>
+          </ol>
+          <p class="said" data-from="1">Give it the same three waves as the regression, and the miss drops by half. The waves handle the season, and ARIMA handles what is left.</p>
+          <p class="said" data-from="2">With promotions too, it comes close to the regression. ARIMA wasn’t a bad model. It was missing information.</p>
         </div>
         </div>
       </div>
@@ -867,9 +917,10 @@
             <li class="rung"><span class="rung-name">Multivariate regression</span><span class="rung-value">4.3%</span><span class="rung-bar" style="--w:0.327"></span></li>
             <li class="rung"><span class="rung-name">Autoregression</span><span class="rung-value">11.0%</span><span class="rung-bar" style="--w:0.847"></span></li>
             <li class="rung"><span class="rung-name">ARIMA</span><span class="rung-value">12.2%</span><span class="rung-bar" style="--w:0.938"></span></li>
+            <li class="rung"><span class="rung-name">ARIMA + season + promos</span><span class="rung-value">5.0%</span><span class="rung-bar" style="--w:0.385"></span></li>
             <li class="rung is-now"><span class="rung-name">State space</span><span class="rung-value">6.3%</span><span class="rung-bar" style="--w:0.485"></span></li>
           </ol>
-          <p class="said">It beats the simple rule, but not the regressions. It earns its place when the level moves.</p>
+          <p class="said">It beats the simple rule, but not the regression. It earns its place when the level moves.</p>
         </div>
         </div>
       </div>
@@ -890,32 +941,34 @@
         <div class="fit-row">
         <div class="chart">
           <p class="chart-head">
-            <span class="key key-promo">Forecast for week 148</span>
+            <span class="key key-promo">Forecasts for week 143</span>
             <span class="key key-gap" data-from="1">The miss</span>
+            <span class="chart-note">A second random product</span>
           </p>
-          <div class="plot plot-strip" role="img" aria-label="Forecasts for week 148 against the 1,265 units that sold. Regression 1,305, ARIMA 1,145, State space 1,326, Average 1,258. The average is the closest.">
+          <div class="plot plot-strip" role="img" aria-label="Forecasts for week 143 of a second product against the 1,089 units that sold. Regression 1,013, ARIMA 1,028, State space 1,155, Average 1,065. The average is the closest.">
             <svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><g class="grid"><line x1="0" y1="57.1" x2="1000" y2="57.1"/><line x1="0" y1="152.4" x2="1000" y2="152.4"/><line x1="0" y1="247.6" x2="1000" y2="247.6"/><line x1="0" y1="342.9" x2="1000" y2="342.9"/></g></svg>
-            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><line class="sold-line" x1="634.6" y1="0" x2="634.6" y2="400"/></svg></div>
-            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M634.6 57.1H786.9"/></svg></div>
-            <div class="over"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-model" d="M786.9 57.1h0"/></svg></div>
-            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M634.6 152.4H172.7"/></svg></div>
-            <div class="over"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-model" d="M172.7 152.4h0"/></svg></div>
-            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M634.6 247.6H868.1"/></svg></div>
-            <div class="over"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-model" d="M868.1 247.6h0"/></svg></div>
-            <div class="over" data-from="2"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M634.6 342.9H609.2"/></svg></div>
-            <div class="over" data-from="2"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-avg" d="M609.2 342.9h0"/></svg></div>
+            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><line class="sold-line" x1="518.2" y1="0" x2="518.2" y2="400"/></svg></div>
+            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M518.2 57.1H170.5"/></svg></div>
+            <div class="over"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-model" d="M170.5 57.1h0"/></svg></div>
+            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M518.2 152.4H239.1"/></svg></div>
+            <div class="over"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-model" d="M239.1 152.4h0"/></svg></div>
+            <div class="over" data-from="1"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M518.2 247.6H816.4"/></svg></div>
+            <div class="over"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-model" d="M816.4 247.6h0"/></svg></div>
+            <div class="over" data-from="2"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="reach" d="M518.2 342.9H408.6"/></svg></div>
+            <div class="over" data-from="2"><svg class="layer" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="dots-avg" d="M408.6 342.9h0"/></svg></div>
             <span class="y-label" style="--y:14.29%">Regression</span>
             <span class="y-label" style="--y:38.10%">ARIMA</span>
             <span class="y-label" style="--y:61.90%">State space</span>
             <span class="y-label y-strong" data-from="2" style="--y:85.71%">Average</span>
-            <span class="tag" data-from="1" style="--x:78.69%;--y:14.29%">+40</span>
-            <span class="tag" data-from="1" style="--x:17.27%;--y:38.10%">−120</span>
-            <span class="tag" data-from="1" style="--x:86.81%;--y:61.90%">+61</span>
-            <span class="tag tag-strong" data-from="2" style="--x:60.92%;--y:85.71%">−7</span>
-            <span class="sold" style="--x:63.46%" data-from="1">Sold 1,265</span>
-            <span class="x-label" style="--x:0.00%">1,100</span>
-            <span class="x-label" style="--x:38.46%">1,200</span>
-            <span class="x-label" style="--x:76.92%">1,300</span>
+            <span class="tag" data-from="1" style="--x:17.05%;--y:14.29%">−76</span>
+            <span class="tag" data-from="1" style="--x:23.91%;--y:38.10%">−61</span>
+            <span class="tag" data-from="1" style="--x:81.64%;--y:61.90%">+66</span>
+            <span class="tag tag-strong" data-from="2" style="--x:40.86%;--y:85.71%">−24</span>
+            <span class="sold" style="--x:51.82%" data-from="1">Sold 1,089</span>
+            <span class="x-label" style="--x:11.36%">1,000</span>
+            <span class="x-label x-minor" style="--x:34.09%">1,050</span>
+            <span class="x-label" style="--x:56.82%">1,100</span>
+            <span class="x-label x-minor" style="--x:79.55%">1,150</span>
           </div>
         </div>
         <div class="side">
@@ -931,53 +984,45 @@
       <p class="container data-note">Randomly Generated Data</p>
     </section>
 
-    <section id="results" class="slide top" aria-label="One product, every model">
+    <section id="results" class="slide top" aria-label="The average beats every model in it">
       <div class="container slide-inner stack">
         <p class="eyebrow">Ensembles</p>
-        <h2>One product, <em>every model</em></h2>
-        <p class="chart-head"><span class="chart-strong">Average miss, as a share of sales</span><span class="chart-note">27 weeks, each forecast four weeks ahead</span></p>
-        <ol class="ladder ladder-big" style="--rule:77.9%">
-            <li class="rung is-rule"><span class="rung-name">Same week last year</span><span class="rung-value">10.1%</span><span class="rung-bar" style="--w:0.779"></span></li>
-            <li class="rung"><span class="rung-name">Straight line</span><span class="rung-value">11.4%</span><span class="rung-bar" style="--w:0.880"></span></li>
-            <li class="rung"><span class="rung-name">Line + season</span><span class="rung-value">5.5%</span><span class="rung-bar" style="--w:0.426"></span></li>
-            <li class="rung is-now"><span class="rung-name">Multivariate regression</span><span class="rung-value">4.3%</span><span class="rung-bar" style="--w:0.327"></span></li>
-            <li class="rung"><span class="rung-name">Autoregression</span><span class="rung-value">11.0%</span><span class="rung-bar" style="--w:0.847"></span></li>
-            <li class="rung"><span class="rung-name">ARIMA</span><span class="rung-value">12.2%</span><span class="rung-bar" style="--w:0.938"></span></li>
-            <li class="rung"><span class="rung-name">State space</span><span class="rung-value">6.3%</span><span class="rung-bar" style="--w:0.485"></span></li>
-            <li class="rung"><span class="rung-name">Average of three</span><span class="rung-value">6.4%</span><span class="rung-bar" style="--w:0.491"></span></li>
+        <h2>The average beats <em>every model in it</em></h2>
+        <p class="chart-head"><span class="chart-strong">Average miss, as a share of sales</span><span class="chart-note">A second random product, picked to show the idea. 27 weeks, each forecast four weeks ahead</span></p>
+        <ol class="ladder ladder-big">
+            <li class="rung is-rule"><span class="rung-name">Same week last year</span><span class="rung-value">12.6%</span><span class="rung-bar" style="--w:0.970"></span></li>
+            <li class="rung"><span class="rung-name">Multivariate regression</span><span class="rung-value">8.5%</span><span class="rung-bar" style="--w:0.650"></span></li>
+            <li class="rung"><span class="rung-name">ARIMA + season + promos</span><span class="rung-value">8.2%</span><span class="rung-bar" style="--w:0.633"></span></li>
+            <li class="rung"><span class="rung-name">State space</span><span class="rung-value">8.5%</span><span class="rung-bar" style="--w:0.654"></span></li>
+            <li class="rung is-now" data-from="1"><span class="rung-name">Average of the three</span><span class="rung-value">7.3%</span><span class="rung-bar" style="--w:0.565"></span></li>
         </ol>
-        <p class="under" data-from="1">On this product the full regression wins, and the average lands in the middle. This product was built from growth, a season and promotions, so that model had the edge. Real products don’t say what they are built from.</p>
+        <p class="under" data-from="2">Over 600 random products, the average tied with ARIMA for the lowest miss, and it never came last. You don’t have to know in advance which model to trust.</p>
       </div>
       <p class="container data-note">Randomly Generated Data</p>
     </section>
 
-    <section id="long-run" class="slide top" aria-label="In the long run, the average holds up">
+    <section id="m4" class="slide top" aria-label="M4: a forecasting contest on real data">
       <div class="container slide-inner stack">
         <p class="eyebrow">Ensembles</p>
-        <h2>In the long run, <em>the average holds up</em></h2>
+        <h2>M4: a forecasting <em>contest on real data</em></h2>
         <div class="fit-row even">
-        <div class="chart">
-          <p class="chart-head"><span class="chart-strong">The same test on 200 more products</span></p>
-          <table class="long">
-            <thead><tr><th scope="col">Model</th><th scope="col" colspan="2">Average miss</th><th scope="col" data-from="1">Times it came last</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Regression</th><td>12.9%</td><td class="long-bar" aria-hidden="true"><span class="rung-bar" style="--w:0.924"></span></td><td data-from="1">58</td></tr>
-              <tr><th scope="row">ARIMA</th><td>13.5%</td><td class="long-bar" aria-hidden="true"><span class="rung-bar" style="--w:0.961"></span></td><td data-from="1">126</td></tr>
-              <tr><th scope="row">State space</th><td>9.5%</td><td class="long-bar" aria-hidden="true"><span class="rung-bar" style="--w:0.681"></span></td><td data-from="1">16</td></tr>
-              <tr class="is-now"><th scope="row">Average of three</th><td>10.0%</td><td class="long-bar" aria-hidden="true"><span class="rung-bar" style="--w:0.711"></span></td><td data-from="1">0</td></tr>
-            </tbody>
-          </table>
-          <p class="said" data-from="1">Each single model was the best on some products and the worst on others. The average stayed close to the best one and never came last.</p>
-        </div>
-        <div class="side big-fact" data-from="2">
-          <h3>On real data</h3>
-          <p class="fact">12 of 17</p>
-          <p class="lead">of the most accurate methods in the M4 forecasting competition were combinations. It tested them on 100,000 real series.</p>
-          <p class="source">Source: <a href="https://ideas.repec.org/a/eee/intfor/v34y2018i4p802-808.html">Makridakis, Spiliotis and Assimakopoulos, International Journal of Forecasting, 2018</a></p>
+          <dl class="contest">
+            <div><dt>What it is</dt><dd>An open contest run in 2018 by forecasting researcher Spyros Makridakis (the M) and team. It was the fourth since 1982</dd></div>
+            <div><dt>The data</dt><dd>100,000 real series: company, industry, finance, economic and population figures</dd></div>
+            <div><dt>The test</dt><dd>61 methods were compared. The real outcomes were released after entries closed</dd></div>
+          </dl>
+        <div class="side">
+          <h3 class="side-head">The 17 most accurate methods</h3>
+          <svg class="seventeen" viewBox="0 0 282 136" role="img" aria-label="Seventeen hexagons, one for each of the most accurate methods. Twelve are coloured: they were combinations.">
+            <g class="seventeen-all"><polygon points="26.0,4.0 46.8,16.0 46.8,40.0 26.0,52.0 5.2,40.0 5.2,16.0"/><polygon points="72.0,4.0 92.8,16.0 92.8,40.0 72.0,52.0 51.2,40.0 51.2,16.0"/><polygon points="118.0,4.0 138.8,16.0 138.8,40.0 118.0,52.0 97.2,40.0 97.2,16.0"/><polygon points="164.0,4.0 184.8,16.0 184.8,40.0 164.0,52.0 143.2,40.0 143.2,16.0"/><polygon points="210.0,4.0 230.8,16.0 230.8,40.0 210.0,52.0 189.2,40.0 189.2,16.0"/><polygon points="256.0,4.0 276.8,16.0 276.8,40.0 256.0,52.0 235.2,40.0 235.2,16.0"/><polygon points="49.0,44.0 69.8,56.0 69.8,80.0 49.0,92.0 28.2,80.0 28.2,56.0"/><polygon points="95.0,44.0 115.8,56.0 115.8,80.0 95.0,92.0 74.2,80.0 74.2,56.0"/><polygon points="141.0,44.0 161.8,56.0 161.8,80.0 141.0,92.0 120.2,80.0 120.2,56.0"/><polygon points="187.0,44.0 207.8,56.0 207.8,80.0 187.0,92.0 166.2,80.0 166.2,56.0"/><polygon points="233.0,44.0 253.8,56.0 253.8,80.0 233.0,92.0 212.2,80.0 212.2,56.0"/><polygon points="26.0,84.0 46.8,96.0 46.8,120.0 26.0,132.0 5.2,120.0 5.2,96.0"/><polygon points="72.0,84.0 92.8,96.0 92.8,120.0 72.0,132.0 51.2,120.0 51.2,96.0"/><polygon points="118.0,84.0 138.8,96.0 138.8,120.0 118.0,132.0 97.2,120.0 97.2,96.0"/><polygon points="164.0,84.0 184.8,96.0 184.8,120.0 164.0,132.0 143.2,120.0 143.2,96.0"/><polygon points="210.0,84.0 230.8,96.0 230.8,120.0 210.0,132.0 189.2,120.0 189.2,96.0"/><polygon points="256.0,84.0 276.8,96.0 276.8,120.0 256.0,132.0 235.2,120.0 235.2,96.0"/></g>
+            <g class="seventeen-mix" data-from="1"><polygon points="26.0,4.0 46.8,16.0 46.8,40.0 26.0,52.0 5.2,40.0 5.2,16.0" style="--i:0"/><polygon points="72.0,4.0 92.8,16.0 92.8,40.0 72.0,52.0 51.2,40.0 51.2,16.0" style="--i:1"/><polygon points="118.0,4.0 138.8,16.0 138.8,40.0 118.0,52.0 97.2,40.0 97.2,16.0" style="--i:2"/><polygon points="164.0,4.0 184.8,16.0 184.8,40.0 164.0,52.0 143.2,40.0 143.2,16.0" style="--i:3"/><polygon points="210.0,4.0 230.8,16.0 230.8,40.0 210.0,52.0 189.2,40.0 189.2,16.0" style="--i:4"/><polygon points="256.0,4.0 276.8,16.0 276.8,40.0 256.0,52.0 235.2,40.0 235.2,16.0" style="--i:5"/><polygon points="49.0,44.0 69.8,56.0 69.8,80.0 49.0,92.0 28.2,80.0 28.2,56.0" style="--i:6"/><polygon points="95.0,44.0 115.8,56.0 115.8,80.0 95.0,92.0 74.2,80.0 74.2,56.0" style="--i:7"/><polygon points="141.0,44.0 161.8,56.0 161.8,80.0 141.0,92.0 120.2,80.0 120.2,56.0" style="--i:8"/><polygon points="187.0,44.0 207.8,56.0 207.8,80.0 187.0,92.0 166.2,80.0 166.2,56.0" style="--i:9"/><polygon points="233.0,44.0 253.8,56.0 253.8,80.0 233.0,92.0 212.2,80.0 212.2,56.0" style="--i:10"/><polygon points="26.0,84.0 46.8,96.0 46.8,120.0 26.0,132.0 5.2,120.0 5.2,96.0" style="--i:11"/></g>
+          </svg>
+          <p class="lead" data-from="1"><b>12 of the 17</b> combined several models</p>
         </div>
         </div>
+        <p class="under contest-next" data-from="2">The next contest, M5, used Walmart’s unit sales. Its top three methods all averaged several models.</p>
+        <p class="source">Sources: Makridakis, Spiliotis and Assimakopoulos, <a href="https://ideas.repec.org/a/eee/intfor/v34y2018i4p802-808.html">M4 results, 2018</a> and <a href="https://statmodeling.stat.columbia.edu/wp-content/uploads/2021/10/M5_accuracy_competition.pdf">M5 results, 2020</a></p>
       </div>
-      <p class="container data-note">Randomly Generated Data</p>
     </section>
 
     <section id="into-play" class="slide divider part" aria-label="Putting It into Play">
@@ -994,7 +1039,7 @@
         <dl class="which">
           <div data-from="1"><dt>Regression</dt><dd>You know what drives demand: time, promotions, price</dd></div>
           <div data-from="2"><dt>Fourier terms</dt><dd>The same pattern comes back every year</dd></div>
-          <div data-from="3"><dt>ARIMA</dt><dd>The horizon is short, and recent weeks carry over</dd></div>
+          <div data-from="3"><dt>ARIMA</dt><dd>Recent weeks carry over into the next. Give it the season too</dd></div>
           <div data-from="4"><dt>State space</dt><dd>The level shifts, or the history has gaps</dd></div>
           <div data-from="5"><dt>Ensemble</dt><dd>You can’t tell in advance which model will win</dd></div>
         </dl>

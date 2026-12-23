@@ -1,6 +1,6 @@
 # Randomly generated data and the model fits for the demand forecasting slides.
-# One simulated product over 156 weeks, then 200 more to compare the models on.
-# No company data. Base R only; takes about a minute.
+# One simulated product over 156 weeks, then 600 random versions of it to
+# compare the models on. No company data. Base R only; takes about a minute.
 # Run:  Rscript --vanilla example-data.R   (prints one block per series)
 
 out <- function(name, ...) cat("#", name, "\n", paste(c(...), collapse = ","), "\n", sep = "")
@@ -16,7 +16,8 @@ starts <- c(9, 22, 35, 47, 61, 73, 88, 99, 113, 124, 135, 147)
 promo <- as.integer(t %in% c(starts, starts + 1))
 season <- 190 * cos(w - 2 * pi * 28 / 52) + 85 * cos(2 * w - 4 * pi * 49 / 52) + 35 * cos(3 * w - 6 * pi * 10 / 52)
 carry <- as.numeric(arima.sim(list(ar = 0.5), n, sd = 90))
-y <- round(1000 + 1.2 * t + season - 140 * (price - 1.5 * promo - 10) + carry)
+sales <- function(carry, drift = 0) round(1000 + 1.2 * t + season - 140 * (price - 1.5 * promo - 10) + drift + carry)
+y <- sales(carry)
 
 # ---- The test: fit on weeks 1-126, then forecast each of weeks 130-156 from
 # what was known four weeks earlier. Promotions are planned, so they are known.
@@ -27,20 +28,17 @@ reg <- function(v, d) lm(reformulate(v, "y"), d[tr, ])
 passes <- list("t", c("t", wv), c("t", wv, "promo"), c("t", wv, "promo", "price"))
 fits <- lapply(passes, reg, d); pred <- lapply(fits, predict, d)
 
-# ARIMA(p, d, q) with p, d, q of 0 or 1: coefficients from weeks 1-126, then
-# forecasts from every later week by plain recursion
-roll <- function(y, order, h) {
-  m <- tryCatch(arima(y[tr], order), error = function(e) arima(y[tr], order, method = "CSS"))
-  b <- coef(m); g <- function(k) if (k %in% names(b)) b[[k]] else 0
-  ar <- g("ar1"); ma <- g("ma1"); mu <- g("intercept")
-  x <- if (order[2] == 1) c(NA, diff(y)) else y - mu
-  from <- if (order[2] == 1) 2 else 1; e <- numeric(length(y)); one <- rep(NA, length(y))
-  for (i in from:length(y)) {
-    f <- if (i == from) 0 else ar * x[i - 1] + ma * e[i - 1]
-    e[i] <- x[i] - f; one[i] <- if (order[2] == 1) y[i - 1] + f else mu + f
+# ARIMA(p, d, q) with p, d, q of 0 or 1: coefficients from weeks 1-126, held
+# fixed, then forecasts from every later week. X holds any inputs (the waves,
+# promotions). one = the forecast of each week from the week before it.
+roll <- function(y, order, h, X = NULL) {
+  m <- tryCatch(arima(y[tr], order, xreg = X[tr, ]), error = function(e) arima(y[tr], order, xreg = X[tr, ], method = "CSS"))
+  b <- coef(m); to <- function(k) if (!is.null(X)) X[k, , drop = FALSE]
+  ahead <- function(o, h) {
+    now <- arima(y[1:o], order, xreg = to(1:o), fixed = b, transform.pars = FALSE)
+    predict(now, n.ahead = h, newxreg = to(o + 1:h))$pred[h]
   }
-  f <- sapply(target, function(j) { o <- j - h; s <- (ar * x[o] + ma * e[o]) * ar^(0:(h - 1)); if (order[2] == 1) y[o] + sum(s) else mu + s[h] })
-  list(f = f, coef = b, one = one)
+  list(f = sapply(target - h, ahead, h), coef = b, one = function(j) ahead(j - 1, 1))
 }
 
 # State space: a level that drifts, plus promotions and the same waves. A
@@ -62,13 +60,14 @@ space <- function(y, Z) {
 }
 
 ar1 <- roll(y, c(1, 0, 0), h); ari <- roll(y, c(1, 1, 1), h); ss <- space(y, cbind(1, promo, waves))
-best <- pred[[3]][target]; avg <- (best + ari$f + ss$f) / 3
+aris <- roll(y, c(1, 1, 1), h, waves); arip <- roll(y, c(1, 1, 1), h, cbind(waves, promo))
+best <- pred[[3]][target]; avg <- (best + arip$f + ss$f) / 3
 out("y", y); out("promo", promo); out("price", price); out("target", target); out("naive", y[target - 52])
 for (k in 1:4) { out(paste0("pass", k), round(pred[[k]], 1)); out(paste0("coef", k), round(coef(fits[[k]]), 4)) }
 out("season", round(drop(waves %*% coef(fits[[3]])[wv]), 1))
-out("ar", round(ar1$f, 1)); out("arima", round(ari$f, 1)); out("ss", round(ss$f, 1)); out("avg", round(avg, 1))
-out("ar_coef", round(ar1$coef, 4)); out("arima_coef", round(ari$coef, 4)); out("ss_qr", round(ss$qr, 1)); out("arima_one", round(ari$one, 2))
-out("miss", round(c(miss(y[target - 52], y), sapply(pred, function(p) miss(p[target], y)), miss(ar1$f, y), miss(ari$f, y), miss(ss$f, y), miss(avg, y)), 3))
+out("ar", round(ar1$f, 1)); out("arima", round(ari$f, 1)); out("arima_s", round(aris$f, 1)); out("arima_sp", round(arip$f, 1)); out("ss", round(ss$f, 1)); out("avg", round(avg, 1))
+out("ar_coef", round(ar1$coef, 4)); out("arima_coef", round(ari$coef, 4)); out("ss_qr", round(ss$qr, 1)); out("arima_one", round(ari$one(147), 2), round(ari$one(148), 2))
+out("miss", round(c(miss(y[target - 52], y), sapply(pred, function(p) miss(p[target], y)), miss(ar1$f, y), miss(ari$f, y), miss(aris$f, y), miss(arip$f, y), miss(ss$f, y), miss(avg, y)), 3))
 out("ar_next_miss", round(miss(roll(y, c(1, 0, 0), 1)$f, y), 2))
 b <- coef(fits[[3]]); wk <- (t - 1) %% 52 + 1
 adj <- y - b[["t"]] * (t - 78) - b[["promo"]] * promo
@@ -95,20 +94,22 @@ set.seed(3); ky <- round(1100 + cumsum(rnorm(6, 0, 15)) + rnorm(6, 0, 60)); a <-
 for (i in 1:6) { P <- P + 15^2; kp[i + 1] <- sqrt(P); g <- P / (P + 60^2); a <- a + g * (ky[i] - a); P <- P * (1 - g); km[i + 1] <- a; ks[i + 1] <- sqrt(P); kg[i + 1] <- g }
 out("ky", ky); out("km", round(km, 1)); out("ks", round(ks, 1)); out("kp", round(kp[-1], 1)); out("kg", round(kg[-1], 3))
 
-# ---- In the long run: 200 products, each with its own growth, season,
-# promotions, noise and drift. One in three also has a sudden shift.
-product <- function(i) {
-  set.seed(9000 + i); u <- function(a, b) runif(1, a, b)
-  on <- 13 * (0:11) + sample(1:12, 12, TRUE); pr <- as.integer(t %in% c(on, on + 1))
-  level <- 1000 + rnorm(1, 0, 1) * t + cumsum(rnorm(n, 0, u(0, 25)))
-  if (u(0, 1) < 1 / 3) level <- level + sample(c(-1, 1), 1) * u(100, 300) * (t >= sample(60:150, 1))
-  s <- u(0, 250) * cos(w - u(0, 2 * pi)) + u(0, 100) * cos(2 * w - u(0, 2 * pi))
-  y <- pmax(50, round(level + s + u(0, 300) * pr + as.numeric(arima.sim(list(ar = u(0, 0.7)), n, sd = u(40, 110)))))
-  f1 <- predict(reg(c("t", wv, "promo"), data.frame(y, t, waves, promo = pr)), data.frame(t, waves, promo = pr))[target]
-  f2 <- roll(y, c(1, 1, 1), h)$f; f3 <- space(y, cbind(1, pr, waves))$f
-  sapply(list(y[target - 52], f1, f2, f3, (f1 + f2 + f3) / 3), miss, y)
+# ---- The same test on 600 random versions of the product: 200 with steady
+# demand, 200 where its level drifts a little and 200 where it drifts a lot.
+# The three models get the same inputs: the waves and the promotions.
+version <- function(seed, drift) {
+  set.seed(seed); carry <- as.numeric(arima.sim(list(ar = 0.5), n, sd = 90))
+  y <- sales(carry, if (drift > 0) cumsum(rnorm(n, 0, drift)) else 0)
+  f1 <- predict(reg(c("t", wv, "promo"), data.frame(y, t, waves, promo)), d)[target]
+  f2 <- roll(y, c(1, 1, 1), h, cbind(waves, promo))$f; f3 <- space(y, cbind(1, promo, waves))$f
+  f <- list(f1, f2, f3, (f1 + f2 + f3) / 3); list(y = y, f = f, miss = c(miss(y[target - 52], y), sapply(f, miss, y)))
 }
-R <- do.call(rbind, parallel::mclapply(1:200, product, mc.cores = max(1, min(4, parallel::detectCores() - 2))))
-out("long_mean", round(colMeans(R), 2)); out("long_median", round(apply(R, 2, median), 2)); out("long_worst10", round(apply(R, 2, quantile, 0.9), 2))
-M <- R[, 2:4]; out("long_best", tabulate(apply(M, 1, which.min), 3)); out("long_last", tabulate(apply(M, 1, which.max), 3))
-out("long_beats", colSums(R[, 5] < M), sum(R[, 5] < apply(M, 1, min)), sum(R[, 5] <= apply(M, 1, median)), nrow(R))
+runs <- expand.grid(seed = 2026:2225, drift = c(0, 8, 14))
+R <- do.call(rbind, parallel::mclapply(seq_len(nrow(runs)), function(i) version(runs$seed[i], runs$drift[i])$miss, mc.cores = max(1, min(4, parallel::detectCores() - 2))))
+M <- R[, 2:5]; out("all_mean", round(colMeans(R), 3)); for (k in c(0, 8, 14)) out(paste0("all_mean_drift", k), round(colMeans(R[runs$drift == k, ]), 3))
+out("all_first", tabulate(apply(M, 1, which.min), 4)); out("all_last", tabulate(apply(M, 1, which.max), 4))
+
+# ---- The second product on the ensemble slides. It is one of those 600, picked
+# by hand because the average clearly wins on it. It illustrates, it proves nothing.
+p2 <- version(2033, 8); out("p2_y", p2$y); out("p2_miss", round(p2$miss, 3))
+for (k in 1:4) out(paste0("p2_f", k), round(p2$f[[k]], 1))
