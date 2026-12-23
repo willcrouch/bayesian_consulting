@@ -1,0 +1,160 @@
+/* ===== Vector Autoregression ===== */
+
+.slide .speaker { margin: 1rem 0 0; color: var(--text-2); }
+
+/* ===== CPI and M2 chart =====
+   The drawing stretches to its box; the labels are ordinary text placed over
+   it by percentages, so they stay readable on a phone. */
+#cpi-m2 h2 { margin-bottom: 1rem; }
+.chart p { margin: 0; }
+.chart .chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem 1.4rem;
+  margin-bottom: 1.6rem;
+  font-size: .95rem;
+}
+.key { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
+.key::before { content: ""; width: 1.4rem; height: 3px; border-radius: 2px; background: var(--text); }
+.key-cpi::before { background: var(--accent); }
+.chart-note { color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.plot {
+  position: relative;
+  height: clamp(220px, 46vh, 560px);
+  margin: 0 0 2.4rem 2.8rem;
+  touch-action: pan-y;
+}
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot svg * { vector-effect: non-scaling-stroke; }
+.grid line { stroke: var(--border); stroke-width: 1; }
+.zero { stroke: var(--text-3); stroke-width: 1; }
+.plot polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.line-m2 { stroke: var(--text); }
+.line-cpi { stroke: var(--accent); }
+
+.y-label, .x-label, .mark, .cursor { position: absolute; }
+.y-label, .x-label { font-size: .82rem; line-height: 1; color: var(--text-3); }
+.y-label { right: calc(100% + .6rem); top: var(--y); transform: translateY(-50%); }
+.x-label { left: var(--x); top: calc(100% + .7rem); transform: translateX(-50%); }
+
+/* A dot on the line, with its year above it, or below it for a low point. */
+.mark {
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, calc(-100% - 9px));
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 10px; height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.mark-cpi { color: var(--accent-deep); }
+.mark-cpi::after { background: var(--accent-deep); }
+.mark-low { transform: translate(-50%, 9px); }
+.mark-low::after { bottom: auto; top: -14px; }
+.mark-side { transform: translate(11px, -50%); }
+.mark-side::after { left: -11px; bottom: 50%; margin-bottom: -5px; }
+
+.cursor {
+  top: 0; bottom: 0;
+  left: var(--x);
+  width: 1px;
+  background: var(--accent-deep);
+  pointer-events: none;
+}
+.source { font-size: .8rem; color: var(--text-3); }
+.source a { color: var(--accent-deep); border-bottom: 1px solid var(--accent-soft); }
+
+/* ===== Equations ===== */
+.math-row {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: center;
+  gap: 2rem 4rem;
+}
+.math {
+  font-family: "STIX Two Text", "Cambria", "Georgia", "Times New Roman", serif;
+  font-size: clamp(1.15rem, 2.6vw, 2.1rem);
+  line-height: 1.5;
+}
+.eq { margin: 0 0 .5rem; white-space: nowrap; }
+.eq-wide { display: flex; align-items: center; margin-top: 1.6rem; }
+.op { padding: 0 .4em; }
+.math sub { font-size: .66em; line-height: 0; vertical-align: -.3em; }
+.matrix {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--cols), auto);
+  justify-items: center;
+  gap: .1em .8em;
+  padding: .1em .5em;
+  margin: 0 .1em;
+}
+.matrix::before, .matrix::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: .28em;
+  border: 1.5px solid currentColor;
+}
+.matrix::before { left: 0; border-right: 0; }
+.matrix::after { right: 0; border-left: 0; }
+.matrix + .matrix { margin-left: .35em; }
+/* The first series is blue and the second dark, in the equations and in the picture. */
+.s1 { color: var(--accent-deep); }
+
+.picture { width: 100%; max-width: 26rem; margin: 0; justify-self: end; }
+.picture svg { width: 100%; }
+.picture figcaption { margin-top: .5rem; font-size: .85rem; color: var(--text-3); }
+.axis { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+.fit { stroke: var(--accent-deep); stroke-width: 2.5; }
+.dots circle { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.node1 { fill: var(--accent-deep); }
+.node2 { fill: var(--text); }
+.lags text { font-family: "STIX Two Text", "Cambria", "Georgia", "Times New Roman", serif; font-size: 18px; }
+.lags .sub { font-size: 11.5px; }
+.node-text { fill: #fff; }
+.lag-text { fill: var(--text-2); }
+.lag-arrows path { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#tip); }
+#tip path { fill: var(--accent); }
+
+/* ===== Results ===== */
+.figures { margin: 0; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+.figures dt { font-size: .85rem; color: var(--text-3); }
+.figures dd { margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; color: var(--accent-deep); }
+.uses-head { margin: 2rem 0 .8rem; }
+.uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 0; }
+.uses div { padding-top: .8rem; border-top: 1px solid var(--border-strong); }
+.uses dt { font-weight: 600; }
+.uses dd { margin: 0; color: var(--text-2); }
+
+@media (max-width: 880px) {
+  .math-row { grid-template-columns: 1fr; }
+  .picture { justify-self: start; max-width: 20rem; }
+}
+@media (max-width: 520px) {
+  .math { font-size: .95rem; }
+  .op { padding: 0 .25em; }
+  .matrix { column-gap: .5em; padding: .1em .38em; margin: 0; }
+  .matrix + .matrix { margin-left: .25em; }
+  .plot { margin-left: 2.3rem; margin-right: 1rem; }
+  .x-minor { display: none; }
+  /* No room for every year: only the pair that has just come up is named, the
+     CPI year a line above the M2 year. The other dots stay. */
+  .mark { font-size: 0; }
+  .mark-cpi:not(.mark-low, .mark-side) { padding-bottom: 24px; }
+  [data-at="1"] .mark[data-from="1"], [data-at="2"] .mark[data-from="2"],
+  [data-at="3"] .mark[data-from="3"], [data-at="4"] .mark[data-from="4"] { font-size: .78rem; }
+  .uses { grid-template-columns: 1fr; gap: .7rem; }
+}

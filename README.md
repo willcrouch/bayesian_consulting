@@ -13,6 +13,7 @@ fonts/                 # the two fonts (one file each) and their licences
 og-image.png           # picture shown when the address is shared (1200 x 630)
 apple-touch-icon.png   # icon shown when the site is saved to a phone's home screen
 headshot.webp          # Will's photo beside his name in About (216 x 216, shown as a circle)
+talks/                 # slide decks: deck.css and deck.js are shared, each talk has its own folder
 robots.txt             # tells search engines they may index the site
 sitemap.xml            # lists the site's pages for search engines
 CNAME                  # the custom domain; do not edit or delete
@@ -61,7 +62,9 @@ GitHub will create a `CNAME` file in the repo automatically when you save the cu
 Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
-- **Current work and talks**: the `<section id="work">` block. Its four cards describe a live engagement, so they need updating as it moves on. The Speaking block under them holds a "coming soon" note until there are talks to list.
+- **Current work and talks**: the `<section id="work">` block. Its four cards describe a live engagement, so they need updating as it moves on. The Speaking block under them lists the talks: a `.talk-note` for each, linking to its slides.
+- **Slides for a talk**: `talks/<name>/index.html`. Each `<section class="slide">` is one slide, in order. Arrow keys, Page Up/Down (a presenter's clicker), Home and End move through them. The slide numbers in the table of contents are typed in, so check them when slides move. Content that appears click by click carries `data-from`; the note at the top of `talks/deck.js` explains it.
+- **PowerPoint files**: `.gitignore` keeps every `*.pptx` out of this public repo. The decks under `talks/` were rebuilt from them and do not need them.
 - **Figures above the Work cards**: the `<figure class="settle">` block. The five numbers are examples for the picture, not client data; the caption says so.
 - **Hero chart**: the `<svg class="hero-chart">` block near the top. It is a drawing with no text to edit, and it shows only on screens 1280px wide and up.
 - **About blurb**: the `<section id="about">` block.
