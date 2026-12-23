@@ -1,6 +1,6 @@
 # Bayesian Consulting website
 
-The public website of Will Crouch's consulting firm, at https://bayesian.consulting. It is one page of plain HTML, CSS and JavaScript, with no build step and no dependencies.
+The public website of Will Crouch's consulting firm, at https://bayesian.consulting. It is one page, plus slide decks for talks under `talks/`, in plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 Prospective clients judge the firm by this page, so the standard is a small site with no rough edges. When simplicity and a new feature pull in different directions, simplicity wins.
 
@@ -8,10 +8,11 @@ Prospective clients judge the firm by this page, so the standard is a small site
 
 | File | What it holds |
 |---|---|
-| `index.html` | All content and structure |
+| `index.html` | All content and structure of the home page |
 | `styles.css` | All styles and the font declarations. Colours, fonts, radius, shadow and easing are variables under `:root` |
 | `script.js` | All behaviour: hero hex grid, mobile menu, the mark on the nav link for the section being read, entrance of the cards, of the figures in the Work section, of the headshot and of the About chart, footer year |
 | `404.html` | The page shown for an address that does not exist. Its paths start with `/` because it is served at any depth |
+| `talks/` | Slide decks. `deck.css` and `deck.js` are shared; each talk has its own folder. See "Talks" below |
 | `fonts/` | The two fonts (one file each) and their licence texts |
 | `og-image.png`, `apple-touch-icon.png` | The link-preview picture and the phone home-screen icon |
 | `headshot.webp` | Will's photo beside his name in About: a 216-pixel square, shown as a 72-pixel circle |
@@ -65,7 +66,7 @@ Keep it plain: HTML, CSS and JavaScript written by hand. No frameworks, build to
 
 ### Weight
 
-- The page loads six files, all its own: the HTML, the stylesheet, the script, two fonts and the headshot. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
+- The home page loads six files, all its own: the HTML, the stylesheet, the script, two fonts and the headshot. Anything that adds a network request, or a file over about 200 KB, is named when asking to merge.
 - SVG for marks and icons. WebP or AVIF for photos, sized to the largest width they are shown at, with `loading="lazy"` below the first screen.
 
 ## Adding flair
@@ -81,6 +82,19 @@ Will wants more motion and interactivity on the site, a little at a time. The ai
 - No sound, no autoplaying video, no scroll hijacking, no cursor replacement, and nothing that loops forever in the reader's line of sight.
 - Nothing from a third party without Will's yes: no analytics, trackers, embeds, CDN scripts or extra fonts. Each one costs privacy, speed and reliability. The page makes no outside request today.
 - If an effect does not clearly improve the page in the preview, remove it. Do not tune it.
+
+## Talks
+
+Each talk is one page, `talks/<name>/index.html`, listed in the Speaking block on the home page. It uses the site's `styles.css`, `script.js`, fonts and header, plus the shared `deck.css` and `deck.js`, and its own CSS or script if it needs one.
+
+- One `<section class="slide">` per slide, in order, each with its own `id`: that is the slide's address. To start a deck, copy the `<head>` and header of an existing one.
+- Content that appears click by click carries `data-from`. The note at the top of `deck.js` explains it, with `data-until` and `data-clicks`. A talk's own script loads before `deck.js`.
+- `deck.css` and `deck.js` serve every talk. After a change to either, step through all of them.
+- The PowerPoint a deck is rebuilt from stays out of the repo (`.gitignore` covers `*.pptx`). The words on the slides are Will's: raise a factual error, do not correct it silently.
+- Charts name their source and say what the series is.
+- An unfinished deck stays on its own branch: anything on `main` can be opened by anyone with the address. It carries `<meta name="robots" content="noindex">` until Will approves it.
+- To publish: remove that line, add a `.talk-note` to the Speaking block, and add the page to `sitemap.xml`.
+- Before asking to merge, also step through every slide forward and back, fully built, at about 1280x720, 1366x620 and phone width. A slide fits a laptop screen without scrolling; on a phone it may scroll down, never sideways. Print it to PDF: one page per slide.
 
 ## Before asking to merge
 
