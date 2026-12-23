@@ -186,11 +186,30 @@ html:not(.deck-on) [data-until] { display: none; }
 .toc a:hover { color: var(--accent-deep); }
 .toc-num { color: var(--accent-deep); }
 
+/* ===== About this talk: the first slide, for someone who was not there ===== */
+.deck .about-talk .eyebrow { margin-bottom: 1rem; }
+.about-talk::after { content: none; }  /* its hexagon would sit behind the text */
+.about-lead {
+  max-width: 20ch;
+  margin: 0 0 2.6rem;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  line-height: 1.06;
+  color: var(--text);
+}
+.about-lead em { display: inline-block; }  /* keeps the coloured words on one line where they fit */
+.about-notes { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.2rem 3rem; max-width: 46rem; margin: 0; }
+.about-notes div { padding-top: .9rem; border-top: 1px solid var(--border-strong); }
+.about-notes dt { font-weight: 600; font-size: .95rem; color: var(--accent-deep); }
+.about-notes dd { margin: .2rem 0 0; font-size: 1.15rem; line-height: 1.5; color: var(--text-2); }
+
 @media (max-width: 880px) {
   .split { grid-template-columns: 1fr; }
   .stack h2 { margin-bottom: 1.5rem; }
+  .about-notes { grid-template-columns: 1fr; }
   .divider::before { height: 46%; top: -6%; right: -22%; }
   .divider::after { height: 30%; bottom: -6%; right: 40%; }
+  .about-talk::before { height: 27%; top: -9%; right: -18%; }
 }
 
 @media (max-width: 520px) {
