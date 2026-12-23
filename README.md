@@ -62,7 +62,7 @@ GitHub will create a `CNAME` file in the repo automatically when you save the cu
 Almost everything you'll want to change is in `index.html`:
 
 - **Service cards**: search for `<article class="card"` — there are four.
-- **Current work and talks**: the `<section id="work">` block. Its four cards describe a live engagement, so they need updating as it moves on. The `<section id="talks">` block after it (headed Speaking) lists the talks: a `.talk-note` for each, linking to its slides.
+- **Current work and talks**: the `<section id="work">` block. Its four cards describe a live engagement, so they need updating as it moves on. The `<section id="talks">` block after it lists the talks: a `.talk-note` for each, linking to its slides.
 - **Slides for a talk**: `talks/<name>/index.html`. Each `<section class="slide">` is one slide, in order. Arrow keys, Page Up/Down (a presenter's clicker), Home and End move through them. The slide numbers in the table of contents are typed in, so check them when slides move. Content that appears click by click carries `data-from`; the note at the top of `talks/deck.js` explains it.
 - **PowerPoint files**: `.gitignore` keeps every `*.pptx` out of this public repo. The decks under `talks/` were rebuilt from them and do not need them.
 - **Figures above the Work cards**: the `<figure class="settle">` block. The five numbers are examples for the picture, not client data; the caption says so.

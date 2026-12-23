@@ -85,7 +85,7 @@ Will wants more motion and interactivity on the site, a little at a time. The ai
 
 ## Talks
 
-Each talk is one page, `talks/<name>/index.html`, listed in the Speaking block on the home page. It uses the site's `styles.css`, `script.js`, fonts and header, plus the shared `deck.css` and `deck.js`, and its own CSS or script if it needs one.
+Each talk is one page, `talks/<name>/index.html`, listed in the Talks section of the home page. It uses the site's `styles.css`, `script.js`, fonts and header, plus the shared `deck.css` and `deck.js`, and its own CSS or script if it needs one.
 
 - One `<section class="slide">` per slide, in order, each with its own `id`: that is the slide's address. To start a deck, copy the `<head>` and header of an existing one.
 - Content that appears click by click carries `data-from`. The note at the top of `deck.js` explains it, with `data-until` and `data-clicks`. A talk's own script loads before `deck.js`.
@@ -93,7 +93,7 @@ Each talk is one page, `talks/<name>/index.html`, listed in the Speaking block o
 - The PowerPoint a deck is rebuilt from stays out of the repo (`.gitignore` covers `*.pptx`). The words on the slides are Will's: raise a factual error, do not correct it silently.
 - Charts name their source and say what the series is.
 - An unfinished deck stays on its own branch: anything on `main` can be opened by anyone with the address. It carries `<meta name="robots" content="noindex">` until Will approves it.
-- To publish: remove that line, add a `.talk-note` to the Speaking block, and add the page to `sitemap.xml`.
+- To publish: remove that line, add a `.talk-note` to the Talks section, and add the page to `sitemap.xml`.
 - Before asking to merge, also step through every slide forward and back, fully built, at about 1280x720, 1366x620 and phone width. A slide fits a laptop screen without scrolling; on a phone it may scroll down, never sideways. Print it to PDF: one page per slide.
 
 ## Before asking to merge
