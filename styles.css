@@ -554,13 +554,12 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   from { transform: scaleX(0); }
 }
 
-.talks {
+/* ===== Talks ===== */
+.talks { border-bottom: 1px solid var(--border); }
+.talks .container {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 24px 64px;
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid var(--border);
 }
 .talks .eyebrow { margin: 0; }
 .talk-list { display: grid; gap: 28px; }
@@ -840,7 +839,7 @@ section { padding: clamp(80px, 12vh, 120px) 0; position: relative; }
   .nav-toggle { display: inline-block; }
   .mobile-nav.open { display: flex; }
   .cards { grid-template-columns: 1fr; }
-  .talks { grid-template-columns: 1fr; }
+  .talks .container { grid-template-columns: 1fr; }
   .settle { grid-template-columns: 1fr; justify-items: center; }
   .settle-sources { grid-template-columns: repeat(2, 1fr); width: 100%; }
   /* The arrow points down. The path turns, not the svg, so the entrance still works. */
