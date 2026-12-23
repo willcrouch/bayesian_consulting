@@ -9,12 +9,21 @@
   .about-talk::before { height: auto; width: 36%; }
 }
 .slide .speaker { margin: 1rem 0 0; color: var(--text-2); }
-.deck .slide.top { padding-top: clamp(20px, 6vh, 90px); padding-bottom: clamp(16px, 3vh, 48px); }
+.deck .slide.top { flex-direction: column; align-items: stretch; padding-top: clamp(18px, 5vh, 80px); padding-bottom: clamp(10px, 2vh, 32px); }
+.slide.top .slide-inner { flex: 1 0 auto; }
 .stack .eyebrow { margin-bottom: .7rem; }
-.stack h2 { margin-bottom: 1.5rem; }
-/* Seven sections: closer rows than the other decks, to fit a laptop screen. */
-.toc { margin-top: 1.5rem; }
-.toc a { padding: clamp(.4rem, 1.35vh, 1.1rem) 0; font-size: clamp(1.4rem, 2.5vw, 2rem); }
+.stack h2 { margin-bottom: 1.4rem; }
+.data-note { margin-top: 0; margin-bottom: 0; padding-top: .7rem; font-size: 1.2rem; font-weight: 600; line-height: 1.2; color: var(--text-2); }
+
+/* Eight sections: closer rows than the other decks, to fit a laptop screen.
+   No hover colour, so a resting pointer never looks like the current section. */
+.toc { margin-top: 1.3rem; }
+.toc a { padding: clamp(.3rem, 1.1vh, 1.1rem) 0; font-size: clamp(1.35rem, 2.3vw, 1.95rem); }
+.toc a:hover { color: inherit; }
+
+/* ===== Section slides ===== */
+.part h2 { max-width: 18ch; }
+.part .lede { position: relative; z-index: 1; margin-top: 1.4rem; }
 
 /* ===== Layout: a chart on the left, what it says on the right ===== */
 .fit-row {
@@ -25,11 +34,11 @@
 }
 .fit-row.even { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
 .side p, .chart p { margin: 0; }
-.side-head { margin-bottom: .9rem; }
-.side .side-head + .small { margin: -.6rem 0 .9rem; }
-.side .said { margin-top: .9rem; }
+.side-head { margin-bottom: .8rem; }
+.side .side-head + .small { margin: -.5rem 0 .8rem; }
+.side .said { margin-top: .8rem; }
 .said { font-size: 1.05rem; line-height: 1.5; color: var(--text-2); }
-.lead { font-size: 1.15rem; line-height: 1.5; color: var(--text-2); }
+.lead { font-size: 1.2rem; line-height: 1.5; color: var(--text-2); }
 .under { margin: 0; text-wrap: balance; font-size: 1.15rem; line-height: 1.5; color: var(--text-2); }
 .small { display: block; font-size: .92rem; line-height: 1.45; color: var(--text-3); }
 
@@ -45,23 +54,27 @@
   font-size: .95rem;
 }
 .chart-strong { font-weight: 600; }
-.chart-note, .axis-name { font-size: .88rem; color: var(--text-3); }
+.chart-note, .axis-name { font-size: .92rem; color: var(--text-3); }
 .key { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
 .key::before { content: ""; flex: none; width: 1.4rem; height: 3px; border-radius: 2px; background: var(--text); }
 .key-model::before { background: var(--accent); }
 .key-rule::before { background: repeating-linear-gradient(90deg, var(--text-3) 0 5px, transparent 5px 9px); }
-.key-held::before { height: .95rem; border-radius: 3px; background: var(--accent-mist); }
-.key-dot::before, .key-promo::before { width: .55rem; height: .55rem; border-radius: 50%; }
+.key-gap::before { background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px); }
+.key-next::before { background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 11px); }
+.key-held::before, .key-prior::before, .key-post::before { height: .95rem; border-radius: 3px; background: var(--accent-mist); }
+.key-prior::before { background: var(--border-strong); }
+.key-post::before { background: var(--accent); }
+.key-dot::before, .key-promo::before, .key-month::before, .key-sale::before { width: .6rem; height: .6rem; border-radius: 50%; }
 .key-dot::before { background: var(--text-3); }
 .key-promo::before { background: var(--accent); }
 
 .plot {
   position: relative;
   isolation: isolate;
-  height: clamp(200px, 43vh, 560px);
+  height: clamp(180px, calc(75vh - 230px), 560px);
   margin: 0 0 2.1rem 3rem;
 }
-.plot-half { height: clamp(96px, 17.5vh, 250px); margin-bottom: 1.2rem; }
+.plot-half { height: clamp(90px, calc(32vh - 102px), 240px); margin-bottom: 1.2rem; }
 .plot-half:has(.x-label) { margin-bottom: 2rem; }
 .layer, .over, .wipe { position: absolute; inset: 0; }
 .layer { width: 100%; height: 100%; overflow: visible; }
@@ -70,19 +83,26 @@
 .grid line { stroke: var(--border); stroke-width: 1; }
 .zero { stroke: var(--text-3); stroke-width: 1; }
 .layer .actual, .layer .true { stroke: var(--text); stroke-width: 1.75; }
+.layer .thin { stroke-width: 1.1; opacity: .65; }
 .layer .true { stroke-width: 2.75; }
 .layer .model { stroke: var(--accent); stroke-width: 3; }
+.layer .ahead { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 7; }
 .layer .flat { stroke: var(--text-3); stroke-dasharray: 6 6; }
 .layer .range { fill: var(--accent-soft); opacity: .45; }
 .layer .dots-promo { stroke: var(--accent); stroke-width: 9; }
 .layer .dots-soft { stroke: var(--text-3); stroke-width: 6; opacity: .7; }
-.layer .dots-week { stroke: var(--text); stroke-width: 11; }
+.layer .dots-month, .layer .dots-sale { stroke: var(--text); stroke-width: 11; }
+.layer .dots-start, .layer .dots-next, .layer .dots-model { stroke: var(--accent); stroke-width: 13; }
+.layer .dots-avg { stroke: var(--accent-deep); stroke-width: 17; }
 .held { position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--x); right: 0; background: var(--accent-mist); opacity: .75; }
 
 .y-label, .x-label { position: absolute; font-size: .82rem; line-height: 1; color: var(--text-3); white-space: nowrap; }
 .y-label { right: calc(100% + .6rem); top: var(--y); transform: translateY(-50%); }
 .x-label { left: var(--x); top: calc(100% + .7rem); transform: translateX(-50%); }
-.plot + .axis-name { padding-left: 3rem; }
+/* A number beside a point on the chart */
+.tag { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, calc(-100% - .7rem)); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--accent-deep); text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg); }
+.tag-right { transform: translate(.2rem, .9rem); }
+.tag-side { transform: translate(.6rem, -50%); }
 
 /* A line draws itself from left to right: the box slides in while the drawing
    inside it slides back by the same amount, so only the edge seems to move. */
@@ -99,14 +119,15 @@
 .rung {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: .3rem 1rem;
-  padding-bottom: .55rem;
+  gap: .25rem 1rem;
+  padding-bottom: .5rem;
   font-size: .98rem;
   line-height: 1.2;
   color: var(--text-2);
 }
 .rung-value { font-variant-numeric: tabular-nums; }
 .rung-bar {
+  display: block;
   grid-column: 1 / -1;
   height: .5rem;
   background: var(--accent-soft);
@@ -114,19 +135,19 @@
   transform-origin: left;
 }
 .is-rule .rung-bar { background: var(--text-3); }
-.rung.is-now { color: var(--text); font-weight: 700; }
+.is-now { color: var(--text); font-weight: 700; }
 .is-now .rung-bar { background: var(--accent-deep); }
 .is-now.is-rule .rung-bar { background: var(--text-3); }
 
-.ladder-big { max-width: 62rem; margin-bottom: 1.4rem; }
+.ladder-big { max-width: 62rem; margin-bottom: .9rem; }
 .ladder-big .rung {
-  grid-template-columns: 14rem 4.2rem 1fr;
+  grid-template-columns: 16rem 4.2rem 1fr;
   gap: 0 1rem;
   align-items: center;
-  padding: .55rem 0;
-  font-size: 1.15rem;
+  padding: clamp(.22rem, .7vh, .55rem) 0;
+  font-size: 1.12rem;
 }
-.ladder-big .rung-bar { grid-column: 3; grid-row: 1; height: 1.5rem; }
+.ladder-big .rung-bar { grid-column: 3; grid-row: 1; height: 1.3rem; }
 .ladder-big .rung-value { grid-column: 2; grid-row: 1; text-align: right; }
 /* The rule to beat runs down through every bar. */
 .ladder-big .rung::after {
@@ -134,19 +155,21 @@
   grid-column: 3;
   grid-row: 1;
   align-self: stretch;
-  margin: -.55rem 0;
+  margin: calc(-1 * clamp(.22rem, .7vh, .55rem)) 0;
   border-right: 2px dashed var(--text-3);
   transform: translateX(calc(var(--rule) - 100%));
 }
 .ladder-big .is-rule::after { visibility: hidden; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .deck-on .current .ladder:not(.ladder-big) .is-now .rung-bar,
+  .deck-on .current .ladder:not(.ladder-big) .is-now:not(.waiting) .rung-bar,
+  .deck-on .current .rung[data-from]:not(.waiting) .rung-bar,
+  .deck-on .current .long .rung-bar,
   .deck-on .current .ladder-big .rung-bar { animation: grow-across .8s var(--ease) .15s backwards; }
 }
 @keyframes grow-across { from { transform: scaleX(0); } }
 
-/* ===== Steps and choices ===== */
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+/* ===== Numbered points and worked sums ===== */
+.steps { list-style: none; margin: 0; padding: 0; }
 .steps li {
   padding: .75rem 0;
   border-top: 1px solid var(--border-strong);
@@ -154,74 +177,82 @@
   line-height: 1.4;
 }
 .steps li:last-child { border-bottom: 1px solid var(--border-strong); }
-.try { margin-top: 1.3rem; }
-.side .try-name { margin-bottom: .6rem; font-weight: 600; }
-.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
-.side > .choices { margin-top: 1.4rem; }
-.choice {
-  padding: .5rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: .98rem;
-  font-weight: 600;
-  line-height: 1.3;
-  transition: color .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
-}
-.choice:hover { color: var(--accent-deep); border-color: var(--accent); }
-.choice[aria-pressed="true"] { color: #fff; background: var(--accent-deep); border-color: var(--accent-deep); }
-.choice:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
-.side .readout, .side .try .small { margin-top: .8rem; }
-.readout b, .rule b { font-family: var(--serif); font-size: 1.9rem; font-weight: 400; line-height: 1; color: var(--accent-deep); }
 .rule { font-size: 1.12rem; line-height: 1.5; }
-.lead + .rule { margin-top: 1.3rem; }
-
-/* ===== Fit a line ===== */
-.plot-line { margin-bottom: 2.2rem; }
-.plot-line .best { stroke: var(--accent); stroke-width: 3; transform: scaleY(var(--tilt)); }
-.plot-line .stick { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; transform: scaleY(var(--len)); }
-.plot-line .best, .plot-line .stick { transition: transform .6s var(--ease); }
-
-/* ===== The model as a sentence ===== */
-.terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2.4rem; }
-.term { padding-top: 1rem; border-top: 1px solid var(--border-strong); }
-.term-value { display: block; margin-bottom: .5rem; font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: var(--accent-deep); }
-.term p { margin: .25rem 0 0; color: var(--text-2); }
-.worked { margin-top: 2rem; padding: 1.3rem 1.6rem 1.4rem; background: var(--accent-wash); border-radius: var(--radius); }
-.worked p { margin: 0; }
-.worked .sum { margin: .35rem 0 .5rem; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; }
+.sum { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; }
 .sum b { font-weight: 400; color: var(--accent-deep); white-space: nowrap; }
-.worked-note { color: var(--text-2); }
 
-/* ===== What carries over: bars that shrink week by week ===== */
-.bars { display: grid; grid-template-columns: repeat(9, 1fr); gap: clamp(4px, 1vw, 14px); list-style: none; margin: 2.6rem 0 .5rem; padding: 0; }
-.bar { position: relative; padding-top: clamp(170px, 38vh, 460px); }
-.bar-fill, .bar-top { position: absolute; left: 0; right: 0; top: 0; height: clamp(170px, 38vh, 460px); transition: transform .6s var(--ease); }
+/* ===== Fit a line: flat, then too steep, then the best fit =====
+   Each drawing carries its three positions; the click picks one. */
+.plot-line .best { stroke: var(--accent); stroke-width: 3; transform: scaleY(var(--best)); }
+.plot-line .stick { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 4; transform: scaleY(var(--best)); }
+@media screen {
+  .plot-line .best, .plot-line .stick { transition: transform .8s var(--ease); }
+  [data-at="0"] .plot-line .best, [data-at="0"] .plot-line .stick,
+  [data-at="1"] .plot-line .best, [data-at="1"] .plot-line .stick { transform: scaleY(var(--flat)); }
+  [data-at="2"] .plot-line .best, [data-at="2"] .plot-line .stick { transform: scaleY(var(--steep)); }
+}
+
+/* ===== The line as a sentence ===== */
+.layer .stair { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.reads { list-style: none; margin: 0 0 1rem; padding: 0; }
+.reads li { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--border-strong); font-size: 1.1rem; line-height: 1.3; }
+.reads li:last-child { border-bottom: 1px solid var(--border-strong); }
+.reads b { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; line-height: 1; color: var(--accent-deep); }
+.side .sum + .small { margin-top: .9rem; }
+.side .sum { font-size: clamp(1.5rem, 2.3vw, 1.9rem); }
+
+.terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 1.8rem; }
+.term { padding-top: 1rem; border-top: 1px solid var(--border-strong); }
+.term-value { display: block; margin-bottom: .5rem; font-family: var(--serif); font-size: clamp(2.2rem, 3.9vw, 3.3rem); line-height: 1; white-space: nowrap; color: var(--accent-deep); }
+.term p { margin: .25rem 0 0; color: var(--text-2); }
+.worked { margin-top: 1.6rem; padding: 1.1rem 1.6rem 1.2rem; background: var(--accent-wash); border-radius: var(--radius); }
+.worked p { margin: 0; }
+.worked .sum { margin: .35rem 0 .5rem; }
+.worked-note { color: var(--text-2); }
+.worked-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 2rem; margin-top: 1.1rem; padding: .7rem 1.5rem; }
+.worked-row .sum { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+/* ===== What carries over: each week hands part of its gap to the next =====
+   A number or an arrow sits on the bottom edge of a box one bar higher, so
+   moving it down to its bar never makes the page taller. */
+.bars { --gap: clamp(4px, 1vw, 14px); --tall: clamp(130px, calc(60vh - 205px), 420px); display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--gap); list-style: none; margin: 4.4rem 0 .6rem; padding: 0; }
+.bar { position: relative; padding-top: var(--tall); }
+.bar-fill, .bar-top { position: absolute; left: 0; right: 0; top: 0; height: var(--tall); }
 .bar-fill { background: var(--accent); transform: scaleY(var(--h)); transform-origin: bottom; }
 .bar:first-child .bar-fill { background: var(--text); }
-/* The number sits on the bottom edge of a box one bar higher, so moving it down
-   never makes the page taller. The labels of the Kalman filter work the same way. */
-.bar-top { top: calc(-1 * clamp(170px, 38vh, 460px)); transform: translateY(calc((1 - var(--h)) * 100%)); pointer-events: none; }
-.bar-top b { position: absolute; left: 0; right: 0; bottom: .35rem; text-align: center; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-.bar-name { display: block; padding-top: .6rem; border-top: 1px solid var(--text-3); text-align: center; font-size: .9rem; line-height: 1; color: var(--text-2); }
+.bar-top { top: calc(-1 * var(--tall)); transform: translateY(calc((1 - var(--h)) * 100%)); }
+.bar-top b { position: absolute; left: 0; right: 0; bottom: .35rem; text-align: center; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.hop { position: absolute; left: 50%; width: calc(100% + var(--gap)); bottom: 1.75rem; height: 1.3rem; border: 2px solid var(--accent); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; font-size: .88rem; font-weight: 600; line-height: 1; text-align: center; white-space: nowrap; color: var(--accent-deep); }
+.hop { padding-top: 0; }
+.hop::after { content: ""; position: absolute; right: -6px; bottom: -4px; border: 5px solid transparent; border-top: 8px solid var(--accent); border-bottom: 0; }
+.bar-top .hop { text-indent: 0; display: flex; align-items: flex-end; justify-content: center; }
+.bar-name { display: block; padding-top: .55rem; border-top: 1px solid var(--text-3); text-align: center; font-size: .92rem; line-height: 1.25; color: var(--text-3); }
+.bar-name span { display: block; font-weight: 700; color: var(--text); }
 .bars + .axis-name { text-align: center; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .deck-on .current .bar:not(.waiting) .bar-fill { animation: grow-up .7s var(--ease) backwards; }
+}
+@keyframes grow-up { from { transform: scaleY(0); } }
 
 /* ===== ARIMA ===== */
 .hex-tag {
   display: grid;
   place-items: center;
   flex: none;
-  width: 3.9rem; height: 4.5rem;
+  width: 3.5rem; height: 4rem;
   background: var(--accent-mist);
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   font-family: var(--serif);
-  font-size: 1.7rem;
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--accent-deep);
 }
 .three { grid-template-columns: repeat(3, 1fr); }
-.three .hex-tag { margin-bottom: 1.2rem; }
-.idea { width: 100%; height: clamp(80px, 15vh, 170px); margin-top: 1.4rem; overflow: visible; }
+.three .col { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-content: start; padding: 1.1rem 1.3rem 1.2rem; }
+.three .hex-tag { grid-row: 1 / 3; }
+.three .col h3 { align-self: end; margin-bottom: .2rem; font-size: 1.3rem; }
+.three .col p { margin: 0; line-height: 1.4; color: var(--text-2); }
+.idea { grid-column: 1 / -1; width: 100%; height: clamp(70px, calc(45vh - 200px), 230px); margin-top: 1.2rem; overflow: visible; }
 .idea * { vector-effect: non-scaling-stroke; }
 .idea rect { fill: var(--accent); }
 .idea .first { fill: var(--text); }
@@ -229,21 +260,19 @@
 .idea .was { stroke: var(--text); stroke-width: 1.75; }
 .idea .hit { stroke: var(--text); stroke-width: 11; }
 .idea .gap { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.three .col h3 { margin-bottom: .4rem; font-size: 1.35rem; }
-.three .col p { margin: 0; font-size: 1.08rem; color: var(--text-2); }
-.two-up { display: grid; gap: .9rem; }
+.two-up { display: grid; gap: .6rem; }
 .two-up .chart-head { margin-bottom: .8rem; }
 
-.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; max-width: 40rem; list-style: none; margin: 2.4rem 0 0; padding: 0; }
-.column { position: relative; padding-top: clamp(180px, 42vh, 480px); text-align: center; }
-.column-fill, .column-extra { position: absolute; inset: 0 0 auto; height: clamp(180px, 42vh, 480px); transform-origin: bottom; }
+.columns { --tall: clamp(170px, calc(70vh - 205px), 500px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; max-width: 40rem; list-style: none; margin: 2.4rem 0 0; padding: 0; }
+.column { position: relative; padding-top: var(--tall); text-align: center; }
+.column-fill, .column-extra { position: absolute; inset: 0 0 auto; height: var(--tall); transform-origin: bottom; }
 .column-fill { background: var(--accent-soft); transform: scaleY(var(--h)); }
 .is-actual .column-fill { background: var(--text); }
 .column-extra { background: var(--accent); transform-origin: top; transform: translateY(calc((1 - var(--h)) * 100%)) scaleY(var(--e)); }
 .column-value {
   position: absolute;
   inset: 0 0 auto;
-  height: clamp(180px, 42vh, 480px);
+  height: var(--tall);
   transform: translateY(calc((1 - var(--h)) * 100% - 2.4rem));
   font-family: var(--serif);
   font-size: 2rem;
@@ -265,8 +294,7 @@
 .hand circle, .hub { fill: var(--text); }
 .pen { fill: var(--accent-deep); }
 .hand { transform-origin: 150px 150px; }
-.circle figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.5; color: var(--text-2); }
-.circle figcaption span { flex: 1 1 18rem; max-width: 44rem; text-wrap: balance; }
+.circle figcaption { margin-top: 1.1rem; text-wrap: balance; font-size: 1.15rem; line-height: 1.5; color: var(--text-2); }
 @media screen and (prefers-reduced-motion: no-preference) {
   /* One turn at a steady speed. The height of the hand is then a cosine,
      which this curve follows to within a pixel. */
@@ -274,7 +302,6 @@
   .deck-on .current .cover { animation: uncover 4s linear .4s backwards; }
   .deck-on .current .travel { animation: travel 4s linear .4s backwards; }
   .deck-on .current .lift { animation: lift 2s cubic-bezier(.3642, 0, .6358, 1) .4s 2 alternate backwards; }
-  .deck-on .circle.reset * { animation: none !important; }
 }
 @keyframes turn { from { transform: rotate(-360deg); } }
 @keyframes uncover { from { transform: scaleX(1); } }
@@ -289,7 +316,7 @@
 .thumb polyline { fill: none; stroke: var(--accent); stroke-width: 2.25; vector-effect: non-scaling-stroke; }
 
 /* ===== State space: hidden levels, and what they produce ===== */
-.chain { width: 100%; max-height: 56vh; }
+.chain { width: 100%; max-height: 54vh; }
 .chain text { font-size: 19px; text-anchor: middle; fill: var(--text-2); }
 .chain polygon { fill: var(--accent-mist); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
 .chain-level text { fill: var(--accent-deep); font-weight: 600; }
@@ -301,33 +328,45 @@
 .says h3 { margin-bottom: .3rem; font-size: 1.3rem; }
 .says .rule { color: var(--text-2); }
 
-/* ===== Kalman filter =====
-   Each curve is one drawing, moved and scaled. --m is its middle, --s its
-   spread and --t its height, in the units of the drawing. */
-.layer .bell {
-  stroke-width: 2;
-  transform: translate(calc(var(--m) * 1px), 300px) scale(var(--s), var(--t));
-  transition: transform .6s var(--ease);
-}
-.layer .bell-guess { fill: var(--border-strong); fill-opacity: .45; stroke: var(--text-3); }
-.layer .bell-new { fill: var(--text); fill-opacity: .08; stroke: var(--text); }
-.layer .bell-mix { fill: var(--accent); fill-opacity: .4; stroke: var(--accent-deep); stroke-width: 3; }
-.plot-bells { margin-left: 0; }
-.plot-bells .layer { overflow: hidden; }  /* a wide curve stops at the edge of the chart */
-.plot-bells + .axis-name { padding-left: 0; }
-.flag { position: absolute; left: -100%; top: -100%; width: 100%; height: 100%; pointer-events: none; transform: translate(calc(var(--p) * 1%), calc(var(--q) * 1%)); transition: transform .6s var(--ease), opacity .35s var(--ease); }
-.flag-text { position: absolute; left: 100%; top: 100%; transform: translate(-50%, calc(-100% - .4rem)); font-size: .95rem; font-weight: 600; line-height: 1; white-space: nowrap; }
-.flag-guess .flag-text { color: var(--text-2); transform: translate(calc(-100% - 1.2rem), calc(-100% - .4rem)); }
-.flag-new .flag-text { transform: translate(-12%, calc(-100% - .4rem)); }
-.flag-mix b { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--accent-deep); }
-.steps b { font-weight: 700; }
+/* ===== Kalman filter, week by week =====
+   Every curve is the same drawing on its side, moved and scaled. --x is its
+   week, --m its middle, --s its spread, and --w how far it reaches. */
+.layer .bell { stroke-width: 1.75; transform: translate(calc(var(--x) * 1px), calc(var(--m) * 1px)) scale(var(--w), var(--s)); }
+.layer .bell-guess { fill: var(--border-strong); fill-opacity: .5; stroke: var(--text-3); }
+.layer .bell-mix { fill: var(--accent); fill-opacity: .45; stroke: var(--accent-deep); stroke-width: 2.25; }
+.weeks, .long { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.weeks th, .weeks td { padding: .3rem 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; line-height: 1.3; }
+.weeks th:first-child { text-align: left; }
+.weeks thead th { border-top: 0; font-size: .85rem; color: var(--text-3); }
+.weeks td:nth-child(3) { font-weight: 700; color: var(--accent-deep); }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .deck-on .current g:not(.waiting) > .bell-mix { animation: settle .8s var(--ease); }
-  .deck-on .current .flag-mix:not(.waiting) { animation: settle-flag .8s var(--ease); }
+  /* What sold lands first, then last week's curve moves to its new place. */
+  .deck-on .current .dot-in:not(.waiting) { animation: appear .3s var(--ease) .25s backwards; }
+  .deck-on .current .bell-in:not(.waiting) { animation: appear .2s var(--ease) .65s backwards; }
+  .deck-on .current .bell-in:not(.waiting) .bell { animation: settle 1s var(--ease) .75s backwards; }
 }
-/* The updated curve starts out as the forecast and moves to where it settles. */
-@keyframes settle { from { transform: translate(calc(var(--m0) * 1px), 300px) scale(var(--s0), var(--t0)); } }
-@keyframes settle-flag { from { transform: translate(calc(var(--p0) * 1%), calc(var(--q0) * 1%)); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes settle { from { transform: translate(calc(var(--x) * 1px), calc(var(--m0) * 1px)) scale(var(--w0), var(--s0)); } }
+
+/* ===== Ensembles ===== */
+.plot-strip { margin: 1.9rem 0 2.1rem 7.5rem; height: clamp(170px, calc(70vh - 215px), 520px); }
+.plot-strip .y-label { font-size: 1.05rem; color: var(--text); }
+.plot-strip .y-strong { font-weight: 700; color: var(--accent-deep); }
+.sold-line { stroke: var(--text); stroke-width: 2; }
+.sold { position: absolute; left: var(--x); bottom: calc(100% + .45rem); transform: translateX(-50%); font-weight: 700; line-height: 1; white-space: nowrap; }
+.layer .reach { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 4; }
+.tag-strong { font-size: 1.3rem; transform: translate(calc(-100% - 1rem), -50%); }
+.long th, .long td { padding: clamp(.45rem, 1.2vh, .9rem) 0; border-top: 1px solid var(--border-strong); text-align: left; font-size: 1.12rem; font-weight: 400; line-height: 1.3; }
+.long thead th { padding-top: 0; border-top: 0; font-size: .9rem; color: var(--text-3); }
+.long td:nth-child(2) { width: 4.4rem; }
+.long .long-bar { width: 36%; }
+.long .rung-bar { height: 1.1rem; }
+.long th:last-child, .long td:last-child { text-align: right; }
+.long .is-now th, .long .is-now td { font-weight: 700; }
+.long + .said { margin-top: 1rem; }
+.big-fact .fact { margin: .3rem 0 .6rem; font-family: var(--serif); font-size: clamp(3.4rem, 7vw, 5.6rem); line-height: 1; color: var(--accent-deep); }
+.big-fact .source { margin-top: 1.1rem; font-size: .92rem; line-height: 1.45; color: var(--text-3); }
+.source a { color: var(--accent-deep); border-bottom: 1px solid var(--accent-soft); }
 
 /* ===== Putting it into play ===== */
 .which { margin: 0; }
@@ -335,21 +374,51 @@
 .which div:last-child { border-bottom: 1px solid var(--border-strong); }
 .which dt { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.2; color: var(--accent-deep); }
 .which dd { margin: 0; font-size: 1.12rem; line-height: 1.45; color: var(--text-2); }
-.play { list-style: none; margin: 0; padding: 0; }
-.play li { display: flex; align-items: center; gap: 1.4rem; padding: .45rem 0; }
-.play .hex-tag { width: 2.9rem; height: 3.35rem; font-size: 1.5rem; }
-.play h3 { font-size: 1.25rem; }
-.play p { margin: .1rem 0 0; color: var(--text-2); }
 
+/* The process map: five stops on a ring, and a dot that goes round it once. */
+.cycle { width: 100%; max-height: 62vh; overflow: visible; }
+.cycle text { font-size: 20px; font-weight: 600; text-anchor: middle; fill: var(--accent-deep); }
+.cycle polygon { fill: var(--accent-mist); stroke: var(--accent); stroke-width: 1.5; }
+.cycle .cycle-mid text { font-family: var(--serif); font-size: 25px; font-weight: 400; fill: var(--text-2); }
+.cycle-ring { fill: none; stroke: var(--border); stroke-width: 2; }
+.cycle-arcs path { fill: none; stroke: var(--accent); stroke-width: 3; marker-end: url(#turn); }
+#turn path { fill: var(--accent); }
+.cycle-runner { transform-origin: 260px 232px; }
+.cycle-runner circle { fill: var(--accent-deep); }
+.play { list-style: none; margin: 0; padding: 0; }
+.play li { padding: clamp(.5rem, 1.3vh, .9rem) 0; border-top: 1px solid var(--border-strong); }
+.play li:last-child { border-bottom: 1px solid var(--border-strong); }
+.play h3 { font-size: 1.25rem; }
+.play p { margin: .1rem 0 0; line-height: 1.4; color: var(--text-2); }
+@media screen {
+  /* The stop being talked about is dark. */
+  [data-at="0"] .node-1 polygon, [data-at="1"] .node-2 polygon, [data-at="2"] .node-3 polygon,
+  [data-at="3"] .node-4 polygon, [data-at="4"] .node-5 polygon { fill: var(--accent-deep); stroke: var(--accent-deep); }
+  [data-at="0"] .node-1 text, [data-at="1"] .node-2 text, [data-at="2"] .node-3 text,
+  [data-at="3"] .node-4 text, [data-at="4"] .node-5 text { fill: #fff; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .deck-on .current .cycle-runner:not(.waiting) { animation: round 4s linear; }
+}
+@keyframes round { from { transform: rotate(-360deg); } }
+
+/* Short laptop screens */
+@media (min-width: 881px) and (max-height: 680px) {
+  .toc { margin-top: .8rem; }
+  .toc a { padding: .22rem 0; }
+  .side .rung { gap: .18rem 1rem; padding-bottom: .36rem; }
+  .side .rung-bar { height: .42rem; }
+}
 @media (max-width: 880px) {
   .fit-row, .fit-row.even, .terms, .three { grid-template-columns: minmax(0, 1fr); }
-  .term { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1rem; }
+  .term { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; }
   .term-value { grid-row: 1 / 3; }
-  .side .choices { margin-bottom: .5rem; }
+  .data-note { padding-top: 1.4rem; }
 }
 @media (max-width: 520px) {
-  .plot:not(.plot-bells) { margin-left: 2.6rem; }
-  .plot + .axis-name { padding-left: 0; }
+  .plot { margin-left: 2.6rem; }
+  .plot-strip { margin-left: 6.4rem; }
+  .plot-strip .y-label { font-size: .92rem; }
   .x-minor { display: none; }
   .ring-text { font-size: 34px; }
   .ladder-big .rung { grid-template-columns: 1fr auto; gap: .3rem 1rem; font-size: 1rem; }
@@ -360,15 +429,20 @@
   .which div { grid-template-columns: 1fr; }
   .columns { gap: .8rem; }
   .idea { height: 72px; }
-  .flag-text { font-size: .8rem; }
+  .hop { font-size: .72rem; }
+  .tag { font-size: .88rem; }
+  .tag-strong { font-size: 1.1rem; }
+  .bar-top b, .bar-name { font-size: .85rem; }
+  .long .long-bar { width: 22%; }
 }
 
 @media print {
+  .key::before, .rung-bar, .bar-fill, .column-fill, .column-extra, .held, .hex-tag, .worked { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .deck .slide.top { display: block; }  /* the footer then follows the content */
+  .data-note { padding-top: 1.2rem; }
   /* These boxes start above their page, and a box split between two pages
      measures its percentages wrongly. On paper they start on the page. */
   .bar-top { top: 0; }
   .bar-top b { bottom: calc(100% + .35rem); }
-  .flag, .flag-text { left: 0; top: 0; }
-  .choices, .replay, .try-name { display: none; }
-  .key::before, .rung-bar, .bar-fill, .column-fill, .column-extra, .held, .hex-tag, .worked, .choice { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .bar-top .hop { bottom: calc(100% + 1.75rem); }
 }
